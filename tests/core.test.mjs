@@ -123,3 +123,19 @@ test('stale data drains the color out of a tile', () => {
   assert.ok(el.className.includes('mt-stale'));
   assert.match(text(el.querySelector('.mt-age')), /days ago/);
 });
+
+test('the periodic reload waits for the network instead of stranding IE on an error page', () => {
+  const { reloadWhenReachable } = page({ tiles: [] }).Retro._;
+  const timers = []; let reloads = 0; let xhr;
+  function X() { xhr = this; this.open = (m, u) => { this.url = u; }; this.send = () => {}; }
+  const root = { location: { protocol: 'https:', pathname: '/board', reload: () => { reloads++; } },
+    XMLHttpRequest: X, setTimeout: (f, ms) => timers.push(ms) };
+  reloadWhenReachable(root);
+  assert.match(xhr.url, /^\/board\?alive=\d+$/);
+  xhr.onerror();
+  assert.deepEqual([reloads, timers[0]], [0, 300000]);
+  reloadWhenReachable(root); xhr.status = 200; xhr.onload();
+  assert.equal(reloads, 1);
+  root.location.protocol = 'file:'; reloadWhenReachable(root);
+  assert.equal(reloads, 2);
+});

@@ -392,6 +392,21 @@
     for (var i = 0; i < this.ctxs.length; i++) this.paintFreshness(this.ctxs[i].ctx);
   };
 
+  // Reload only when the page's own address answers. A reload while Wi-Fi is down leaves IE on an error page that
+  // never retries, so offline we keep the old page (it still shows cached data) and try again in 5 minutes.
+  function reloadWhenReachable(root) {
+    var loc = root.location;
+    if (loc.protocol === 'file:') { loc.reload(); return; }
+    var again = function () { root.setTimeout(function () { reloadWhenReachable(root); }, 300000); };
+    var x = new root.XMLHttpRequest();
+    x.open('GET', loc.pathname + '?alive=' + new Date().getTime(), true);
+    x.timeout = 15000;
+    x.onload = function () { if (x.status >= 200 && x.status < 400) loc.reload(); else again(); };
+    x.onerror = again;
+    x.ontimeout = again;
+    x.send();
+  }
+
   function isNight(hour, night) {
     if (!night) return false;
     var start = night[0], end = night[1];
@@ -479,7 +494,7 @@
         root.setInterval(function () { board.flipNext(); }, board.config.flipSeconds * 1000);
         root.setInterval(function () { board.pan(); }, (board.config.panSeconds || 45) * 1000);
         // Long-running kiosks leak memory. Reload every few hours; the device's nightly restart covers the rest.
-        root.setTimeout(function () { root.location.reload(); }, (board.config.reloadHours || 6) * 3600000);
+        root.setTimeout(function () { reloadWhenReachable(root); }, (board.config.reloadHours || 6) * 3600000);
       });
     }
     // With a remote feed, read it first so its board section can shape the layout.
@@ -500,7 +515,7 @@
     tile: tile,
     start: start,
     types: types,
-    _: { pack: pack, freshness: freshness, ago: ago, hashParams: hashParams, isNight: isNight, esc: esc,
+    _: { pack: pack, freshness: freshness, ago: ago, hashParams: hashParams, isNight: isNight, esc: esc, reloadWhenReachable: reloadWhenReachable,
       parseISO: parseISO, daysSince: daysSince, Board: Board, sizes: SIZES, applyHash: applyHash, mergeFeedBoard: mergeFeedBoard, applySettings: applySettings }
   };
 })(this);
