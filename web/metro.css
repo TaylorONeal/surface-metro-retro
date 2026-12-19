@@ -1,0 +1,120 @@
+/* Surface Metro Retro look. Plain CSS that Internet Explorer 11 understands: no custom properties, no CSS
+ * filters on HTML, -ms-grid twins (core.js sets both grid and -ms-grid positions inline), 2D transforms only.
+ * Sizes are in vh so one sheet fits a 768 px Surface RT, a 600 px netbook and a 1080 px TV.
+ *
+ * Metro rules this follows: content over chrome, flat color, no gradients or bevels, type does the work
+ * (Segoe UI Light, big and lowercase), motion that has a direction, and the grid is the decoration. */
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: "Segoe UI", "Segoe UI Web", "Selawik", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  background: #1d1d1d; color: #fff;
+  -ms-user-select: none; user-select: none; cursor: none;
+  -ms-touch-action: none; touch-action: none;
+}
+.mt-theme-purple body, html.mt-theme-purple body { background: #2d004b; }
+html.mt-theme-blue body { background: #001e4e; }
+html.mt-theme-green body { background: #003e00; }
+html.mt-theme-light body { background: #f2f2f2; }
+
+.mt-head { height: 11vh; padding: 0 3vh 0 6vh; box-sizing: border-box; position: relative; }
+.mt-head h1 { margin: 0; font-weight: 200; font-size: 7.4vh; line-height: 11vh; letter-spacing: -0.1vh; text-transform: lowercase; }
+html.mt-theme-light .mt-head h1 { color: #1d1d1d; }
+.mt-head .mt-who { position: absolute; right: 4vh; top: 3.6vh; font-size: 2.4vh; font-weight: 300; opacity: 0.8; }
+
+.mt-pano { position: relative; height: 89vh; -webkit-transition: -webkit-transform 1.1s cubic-bezier(0.1, 0.9, 0.2, 1); transition: transform 1.1s cubic-bezier(0.1, 0.9, 0.2, 1); }
+.mt-grid {
+  display: -ms-grid; display: grid;
+  position: absolute; top: 0; width: 100%;
+  height: 89vh; box-sizing: border-box; padding: 0 5vh 4vh 6vh;
+  grid-gap: 1vh;
+}
+/* IE 11 has no grid-gap: fake it with tile margins; real grids zero them. */
+.mt-tile { margin: 0.5vh; }
+@supports (display: grid) { .mt-tile { margin: 0; } }
+
+.mt-tile {
+  position: relative; overflow: hidden; box-sizing: border-box;
+  background: #0050ef; color: #fff;
+  -webkit-animation: mt-turn 0.6s cubic-bezier(0.1, 0.9, 0.2, 1) backwards; animation: mt-turn 0.6s cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
+  -webkit-transition: background-color 1.5s, opacity 1.5s; transition: background-color 1.5s, opacity 1.5s;
+}
+/* The Start screen entrance: tiles swing in from the right, one after another. */
+@-webkit-keyframes mt-turn { from { opacity: 0; -webkit-transform: translateX(8vh); } to { opacity: 1; -webkit-transform: none; } }
+@keyframes mt-turn { from { opacity: 0; transform: translateX(8vh); } to { opacity: 1; transform: none; } }
+/* Metro "tilt": a press pushes the tile in. */
+.mt-tile:active { -ms-transform: scale(0.97); transform: scale(0.97); }
+
+.mt-body { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; }
+.mt-reel { position: relative; width: 100%; -webkit-transition: -webkit-transform 0.7s cubic-bezier(0.1, 0.9, 0.2, 1); transition: transform 0.7s cubic-bezier(0.1, 0.9, 0.2, 1); }
+.mt-face { position: relative; overflow: hidden; box-sizing: border-box; padding: 2.2vh 2.4vh; }
+.mt-h1 .mt-face { padding: 1.4vh 1.8vh; }
+
+/* The Windows 8 accent palette. */
+.mt-c-cobalt { background: #0050ef; } .mt-c-cyan { background: #1ba1e2; } .mt-c-teal { background: #00aba9; }
+.mt-c-emerald { background: #008a00; } .mt-c-lime { background: #60a917; } .mt-c-green { background: #339933; }
+.mt-c-magenta { background: #d80073; } .mt-c-crimson { background: #a20025; } .mt-c-red { background: #e51400; }
+.mt-c-orange { background: #fa6800; } .mt-c-amber { background: #f0a30a; } .mt-c-yellow { background: #e3c800; }
+.mt-c-violet { background: #aa00ff; } .mt-c-indigo { background: #6a00ff; } .mt-c-mauve { background: #76608a; }
+.mt-c-steel { background: #647687; } .mt-c-brown { background: #825a2c; } .mt-c-sienna { background: #a0522d; }
+.mt-c-olive { background: #6d8764; } .mt-c-taupe { background: #87794e; } .mt-c-black { background: #2b2b2b; }
+
+/* Type. */
+.mt-name { font-size: 2vh; font-weight: 400; text-transform: lowercase; opacity: 0.85; margin-bottom: 0.8vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt-huge { font-size: 16vh; line-height: 1; font-weight: 200; letter-spacing: -0.6vh; margin-top: 1vh; }
+.mt-h1 .mt-huge, .mt-w1 .mt-huge { font-size: 7vh; letter-spacing: -0.2vh; }
+.mt-h2.mt-w2 .mt-huge { font-size: 10vh; }
+.mt-big { font-size: 11vh; line-height: 1; font-weight: 200; letter-spacing: -0.3vh; }
+.mt-h1 .mt-big, .mt-w1 .mt-big { font-size: 6vh; }
+.mt-colon { opacity: 0.6; }
+.mt-ampm { font-size: 3vh; letter-spacing: 0; margin-left: 1vh; opacity: 0.7; }
+.mt-sub { font-size: 3vh; font-weight: 300; margin-top: 0.6vh; text-transform: lowercase; }
+.mt-title { font-size: 3.4vh; line-height: 1.18; font-weight: 400; }
+.mt-h4 .mt-title, .mt-w4.mt-h2 .mt-title { font-size: 5vh; font-weight: 300; }
+.mt-w4 .mt-detail, .mt-h4 .mt-detail { font-size: 2.8vh; }
+.mt-w4 .mt-meta, .mt-h4 .mt-meta { font-size: 2.2vh; }
+.mt-w4 .mt-face, .mt-h4 .mt-face { padding: 2.6vh 3vh; }
+.mt-h1 .mt-title { font-size: 2.6vh; }
+.mt-light { font-weight: 200; }
+.mt-detail { font-size: 2.3vh; line-height: 1.32; margin-top: 0.9vh; opacity: 0.92; }
+.mt-lead { font-size: 2.9vh; font-weight: 300; }
+.mt-meta { font-size: 1.9vh; margin-top: 0.9vh; opacity: 0.75; }
+.mt-quiet { font-size: 2.6vh; font-weight: 300; opacity: 0.8; }
+.mt-err { font-size: 2.2vh; }
+.mt-glyph { font-weight: 600; }
+.mt-mo { font-weight: 300; } .mt-mo-stalled { opacity: 0.6; }
+.mt-list { margin: 0; padding: 0 0 0 2.4vh; font-size: 2.3vh; line-height: 1.4; }
+
+/* Little data marks: day bar, weather ribbon, pattern strips, mission status squares. */
+.mt-bar { height: 0.6vh; background: rgba(255, 255, 255, 0.25); margin-top: 1.6vh; }
+.mt-bar i { display: block; height: 100%; background: #fff; }
+.mt-ribbon { position: absolute; left: 2.4vh; right: 2.4vh; bottom: 3.6vh; height: 40%; }
+.mt-ribbon i { display: inline-block; vertical-align: bottom; width: 7.3%; margin-right: 1%; background: #fff; }
+.mt-strip { font-size: 2.1vh; margin-top: 1vh; }
+.mt-strip span { display: inline-block; width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+.mt-strip em { font-style: normal; opacity: 0.75; float: right; }
+.mt-strip div { margin-top: 0.4vh; }
+.mt-strip b { display: inline-block; width: 5.6%; height: 1.4vh; margin-right: 1.1%; background: rgba(255, 255, 255, 0.22); }
+.mt-strip b.on { background: #fff; }
+.mt-row { font-size: 2.3vh; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt-st { display: inline-block; width: 1.4vh; height: 1.4vh; margin-right: 1vh; background: #fff; vertical-align: middle; }
+.mt-st-go { background: #60d040; } .mt-st-hold { background: #f0c20a; } .mt-st-risk { background: #ff4a3a; }
+
+/* Pips for live tiles with several faces; age in the corner when data gets old. */
+.mt-pips { position: absolute; right: 1.6vh; bottom: 1.2vh; }
+.mt-pips b { display: inline-block; width: 0.7vh; height: 0.7vh; margin-left: 0.5vh; background: rgba(255, 255, 255, 0.4); }
+.mt-pips b.on { background: #fff; }
+.mt-age { position: absolute; left: 2.4vh; bottom: 1vh; font-size: 1.7vh; opacity: 0.8; text-transform: lowercase; }
+
+/* Freshness: the color drains out of a tile as its data goes stale. */
+.mt-stale { background: #3b4148 !important; }
+.mt-stale .mt-body { opacity: 0.6; }
+.mt-hot { background: #e51400 !important; }
+
+/* Night: the wall goes quiet. Tiles dim, the clock stays readable. */
+html.mt-night body { background: #000; }
+html.mt-night .mt-tile { opacity: 0.28; }
+html.mt-night .mt-clock { opacity: 0.75; background: #111 !important; }
+html.mt-night .mt-head { opacity: 0.3; }
+
+/* Guest view (#guest=1): personal tiles are already left out; this hides anything a tile marks personal. */
+html.mt-guest .mt-personal { display: none; }

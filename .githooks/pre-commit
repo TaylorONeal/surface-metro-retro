@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks commits that add personal data or non-ES5 browser code. Enable with: npm run hooks
+node scripts/check-public.mjs --staged && node scripts/check-es5.mjs

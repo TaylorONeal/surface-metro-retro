@@ -1,0 +1,21 @@
+{
+  "name": "surface-metro-retro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Metro-style mission control wall board for old Windows RT tablets and other forgotten screens, plus a one-stick cleanup kit.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/build.mjs && node scripts/serve.mjs dist/web",
+    "stick": "node scripts/build.mjs --stick",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check-es5.mjs && node scripts/check-public.mjs && node --test tests/*.test.mjs",
+    "hooks": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "jsdom": "^25.0.1"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+private/
+web/config.js
+web/feed.js
+web/settings.js
+feed.json
+stick/feed.js
+stick/feed.json
+stick/token.txt
+stick/reports/
+.retro-denylist
+.env
+.env.*
+.DS_Store
+*.pyc
+__pycache__/

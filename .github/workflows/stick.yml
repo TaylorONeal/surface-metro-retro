@@ -1,0 +1,30 @@
+# Builds the USB stick zip. On every push it's a downloadable workflow artifact; when a release is published it's
+# attached to the release as surface-metro-retro-stick.zip.
+name: Stick
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run stick
+      - run: cd dist/stick && zip -r ../../surface-metro-retro-stick.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: surface-metro-retro-stick
+          path: surface-metro-retro-stick.zip
+      - if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" surface-metro-retro-stick.zip --clobber

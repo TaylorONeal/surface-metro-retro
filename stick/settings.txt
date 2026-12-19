@@ -1,0 +1,40 @@
+# Surface Metro Retro settings. Edit this on any computer before you plug the stick into the tablet.
+# One setting per line: NAME=value. Lines starting with # are notes. Blank values use the default.
+
+# --- Your board ---
+TITLE=start
+CITY=redmond
+LAT=47.674
+LON=-122.121
+# fahrenheit or celsius
+UNITS=fahrenheit
+# dark, purple, blue or green
+THEME=dark
+
+# --- Where the board comes from ---
+# Leave BOARD_URL blank to run the board from the tablet itself (no server, works offline except weather).
+# Set it to your relay (relay/README.md), e.g. https://retro.your-subdomain.workers.dev/ , for a live feed.
+BOARD_URL=
+# Only with a relay: the device token from scripts/pair.mjs. Keep this stick private if you fill it in.
+DEVICE_TOKEN=
+
+# --- Daily rhythm ---
+# 24-hour times. The tablet restarts daily (clears memory leaks), dims at night, brightens in the morning.
+RESTART_AT=04:00
+DIM_AT=22:00
+BRIGHT_AT=06:30
+DIM_LEVEL=20
+BRIGHT_LEVEL=80
+
+# --- Cleanup choices ---
+# Delete Office RT (Word, Excel, PowerPoint, OneNote, Outlook) to win back about a gigabyte or more?
+# yes, no, or ask. "Do everything" treats ask as no. Windows RT has no uninstall: only a full reset brings it back.
+DELETE_OFFICE=ask
+# Forget every saved Wi-Fi network except the one you're on now? (yes/no)
+FORGET_OLD_WIFI=yes
+# Turn off location and wipe its history? The board uses the LAT/LON above, so it doesn't need location. (yes/no)
+LOCATION_OFF=yes
+# Remove built-in apps a wall board doesn't need (Mail, Bing apps, Xbox, Music, Video, the preinstalled VPN apps...)? (yes/no)
+REMOVE_APPS=yes
+# Open the auto sign-in window at the end of board setup so the board survives restarts? (yes/no)
+AUTO_SIGNIN=yes

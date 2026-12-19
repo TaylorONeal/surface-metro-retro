@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Browser code parses as ES5 (IE 11)
+        run: node scripts/check-es5.mjs
+      - name: No personal data
+        run: node scripts/check-public.mjs
+        env:
+          # Repository secret: one term per line (names, domains, relay subdomains). Never printed.
+          RETRO_DENYLIST: ${{ secrets.RETRO_DENYLIST }}
+      - name: Tests
+        run: npm test
+      - name: Build board and stick
+        run: npm run stick
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every stick script parses
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem stick/tools/*.ps1) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors) { $bad++; $errors | ForEach-Object { Write-Host "$($f.Name): $($_.Message) (line $($_.Extent.StartLineNumber))" } }
+          }
+          if ($bad) { exit 1 } else { Write-Host 'All stick scripts parse.' }

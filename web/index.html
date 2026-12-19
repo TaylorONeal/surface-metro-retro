@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="msapplication-TileColor" content="#0050ef">
+<title>start</title>
+<link rel="stylesheet" href="metro.css">
+</head>
+<body>
+<!-- The "saved from" comment above is the Mark of the Web: it lets IE 11 run this page's scripts when it is
+     opened straight from disk (file:///C:/Board/web/index.html) without the "allow blocked content" bar. -->
+<header class="mt-head"><h1 id="title">start</h1></header>
+<main id="board" aria-live="polite"></main>
+<!-- Order matters: core, tiles, data, feed, config, settings. feed.js and settings.js are optional: the stick
+     writes settings.js from settings.txt and copies your feed.js here. A missing file is simply skipped. -->
+<script src="js/core.js"></script>
+<script src="js/tiles/clock.js"></script>
+<script src="js/tiles/weather.js"></script>
+<script src="js/tiles/focus.js"></script>
+<script src="js/tiles/next-up.js"></script>
+<script src="js/tiles/surfacing.js"></script>
+<script src="js/tiles/blockers.js"></script>
+<script src="js/tiles/narrative.js"></script>
+<script src="js/tiles/patterns.js"></script>
+<script src="js/tiles/growth.js"></script>
+<script src="js/tiles/missions.js"></script>
+<script src="js/tiles/people.js"></script>
+<script src="js/tiles/note.js"></script>
+<script src="js/tiles/framework.js"></script>
+<script src="js/tiles/signature.js"></script>
+<script src="data/frameworks.js"></script>
+<script src="feed.js"></script>
+<script src="config.js"></script>
+<script src="settings.js"></script>
+<script>Retro.start(window.RETRO_CONFIG);</script>
+</body>
+</html>
