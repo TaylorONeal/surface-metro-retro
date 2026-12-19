@@ -68,15 +68,17 @@ Svc 'diagnosticshub.standardcollector.service'
 Wipe 'Windows logs and traces' @('C:\Windows\Logs\*','C:\Windows\Panther\*','C:\Windows\inf\setupapi*.log','C:\Windows\debug\*','C:\Windows\tracing\*','C:\Windows\System32\LogFiles\*','C:\Windows\System32\WDI\LogFiles\*','C:\Windows\System32\WDI\{*','C:\Windows\System32\SleepStudy\*','C:\Windows\System32\sru\*','C:\Windows\SoftwareDistribution\ReportingEvents.log','C:\Windows\WindowsUpdate.log','C:\Windows\SoftwareDistribution\DataStore\Logs\*','C:\Windows\LiveKernelReports\*','C:\Windows\Minidump\*','C:\Windows\MEMORY.DMP','C:\Users\*\AppData\Local\CrashDumps\*','C:\Windows\Performance\WinSAT\DataStore\*')
 
 Head '4. Activity history: recent files, jump lists, IE history, typed text'
-Wipe 'Recent items and jump lists' @('C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent\*','C:\Windows\Prefetch\*','C:\Users\*\AppData\Local\Microsoft\Windows\Explorer\thumbcache_*.db','C:\Users\*\AppData\Local\Microsoft\Windows\History\*','C:\Users\*\AppData\Local\Microsoft\Windows\WebCache\*','C:\Users\*\AppData\Local\Microsoft\InputPersonalization\*','C:\Users\*\AppData\Roaming\Microsoft\InputMethod\*','C:\Users\*\AppData\Local\Microsoft\Windows\ConnectedSearch\History\*')
-RunDll32.exe InetCpl.cpl,ClearMyTracksByProcess 255
+Wipe 'Recent items and jump lists' @('C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent\*','C:\Windows\Prefetch\*','C:\Users\*\AppData\Local\Microsoft\Windows\Explorer\thumbcache_*.db','C:\Users\*\AppData\Local\Microsoft\Windows\History\*','C:\Users\*\AppData\Local\Microsoft\InputPersonalization\*','C:\Users\*\AppData\Roaming\Microsoft\InputMethod\*','C:\Users\*\AppData\Local\Microsoft\Windows\ConnectedSearch\History\*')
+# IE: history (1) and form data (16) only. Never cookies, site storage or the database IE keeps them in: the board
+# keeps its pairing there, and wiping it unpairs the wall.
+RunDll32.exe InetCpl.cpl,ClearMyTracksByProcess 17
 reg.exe delete 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU' /f 2>$null | Out-Null
 reg.exe delete 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\TypedPaths' /f 2>$null | Out-Null
 reg.exe delete 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs' /f 2>$null | Out-Null
 reg.exe delete 'HKCU\Software\Microsoft\Internet Explorer\TypedURLs' /f 2>$null | Out-Null
 reg.exe add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' /v Start_TrackDocs /t REG_DWORD /d 0 /f | Out-Null
 reg.exe add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' /v Start_TrackProgs /t REG_DWORD /d 0 /f | Out-Null
-Say '  IE history, cache, cookies and saved form data cleared. Recent-file tracking off.'
+Say '  IE history and saved form data cleared. Cookies and site data kept, so the board stays paired. Recent-file tracking off.'
 
 Head '5. VPN and old network profiles'
 foreach ($pbk in @('C:\ProgramData\Microsoft\Network\Connections\Pbk\rasphone.pbk') + @(Get-ChildItem 'C:\Users\*\AppData\Roaming\Microsoft\Network\Connections\Pbk\*.pbk' -Force | ForEach-Object { $_.FullName })) {

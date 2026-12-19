@@ -63,10 +63,12 @@ test('mirror palace rotation parser reads week themes and day rows', () => {
 
 test('every stick script loads the shared helpers and START.cmd reaches every mode', () => {
   const start = read('stick/START.cmd');
-  for (const m of ['everything', 'board', 'clean', 'report', 'update', 'feed', 'undo']) {
+  for (const m of ['cleanall', 'board', 'clean', 'report', 'update', 'feed', 'undo']) {
     assert.match(start, new RegExp(`MODE=${m}`));
     assert.match(read('stick/tools/run.ps1'), new RegExp(`'${m}'`));
   }
+  const cleanall = read('stick/tools/run.ps1').split("'cleanall'")[1].split("'default'")[0].split('default {')[0];
+  assert.doesNotMatch(cleanall, /board-setup|harden/, 'clean everything must not set up the board');
   for (const f of ['investigate', 'update', 'installer-cleanup', 'clean', 'privacy', 'board-setup', 'harden', 'feed', 'undo'])
     assert.match(read(`stick/tools/${f}.ps1`), /common\.ps1/, f);
 });
@@ -77,4 +79,28 @@ test('settings.txt names every setting the scripts read', () => {
   for (const f of ['board-setup', 'harden', 'installer-cleanup', 'clean', 'privacy'])
     for (const m of read(`stick/tools/${f}.ps1`).matchAll(/Setting(?:Yes)? '([A-Z_]+)'/g)) used.add(m[1]);
   for (const name of used) assert.match(settings, new RegExp(`^${name}=`, 'm'), name);
+});
+
+test('no cleanup step wipes IE cookies or site storage (that unpairs the board)', () => {
+  for (const f of ['clean', 'privacy', 'installer-cleanup']) {
+    const t = read(`stick/tools/${f}.ps1`);
+    assert.doesNotMatch(t, /WebCache|INetCookies|DOMStore|ClearMyTracksByProcess (255|4351|2\b|3\b)/, f);
+  }
+});
+
+test('relay builds tile XML from the feed, escapes it, and never sends personal sections', async () => {
+  const { tileFace, tileXml } = await import('../relay/worker.js');
+  const feed = { focus: { title: 'Send <it>' }, people: [{ name: 'Ana' }],
+    blockers: [{ title: 'Lease', since: new Date(Date.now() - 9 * 86400000).toISOString() }] };
+  assert.match(tileXml(tileFace(feed, 'focus', 0)), /Send &lt;it&gt;/);
+  assert.deepEqual(tileFace(feed, 'blockers', 0), ['stuck 9 days', 'Lease']);
+  assert.equal(tileFace(feed, 'people', 0), null);
+  assert.match(tileXml(null), /nothing here right now/);
+});
+
+test('check-public: chosen public links are not flagged, the rest of the line still is', async () => {
+  const { scanText } = await import('../scripts/check-public.mjs');
+  const links = ['https://github.com/Zebulon/board'];
+  assert.equal(scanText('x', 'see https://github.com/Zebulon/board for code', ['zebulon'], links).length, 0);
+  assert.equal(scanText('x', 'see https://github.com/Zebulon/board, by Zebulon', ['zebulon'], links).length, 1);
 });

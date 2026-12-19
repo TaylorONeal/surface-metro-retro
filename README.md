@@ -11,9 +11,10 @@ meeting.**
 
 It comes in two halves:
 
-1. **A USB stick that does the boring part.** Double-tap one file and it digs out the gigabytes Windows RT
-   hides (about 6 GB of old Office patches on the tablet this was built on), strips telemetry, logs, old Wi-Fi
-   networks and VPN leftovers, sets the board to open full screen at sign-in, and locks the tablet down.
+1. **A USB stick that does the boring part.** Double-tap one file. Option 1 digs out the gigabytes Windows RT
+   hides (about 6 GB of old Office patches on the tablet this was built on) and strips telemetry, logs, old
+   Wi-Fi networks and VPN leftovers. Option 2 sets the board to open full screen at sign-in and locks the
+   tablet down.
 2. **A board that does the interesting part.** Flat color, big thin type, live tiles that peek to their next
    face one at a time, and a panorama that slides between screens. Its tiles go past "what's on my calendar" to
    the narratives you're living, the patterns under them, what's blocked, where you're growing, and
@@ -59,11 +60,24 @@ takes about as long. More on the design rules this board follows: [docs/METRO.md
    and check again. Repeat until it says nothing is left twice in a row. Updates arrive in rounds, and a tablet
    that sat in a drawer is often several rounds behind. Doing this before the cleanup means the cleanup also
    sweeps away the update leftovers. (The stick's option 5 opens Windows Update for you.)
-4. **Plug the stick into the tablet, open it in File Explorer, double-tap `START.cmd`, and pick 1.** Tap Yes
-   when Windows asks for permission. Keep the tablet on the charger. It cleans, sets up the board, hardens the
-   tablet, then restarts into the board.
-5. When the auto sign-in window opens near the end, untick "Users must enter a user name and password" so the
-   board survives restarts.
+4. **Clean: plug the stick into the tablet, open it in File Explorer, double-tap `START.cmd`, pick 1
+   ("Clean everything").** Tap Yes when Windows asks for permission. Keep the tablet on the charger. It runs
+   for 30 to 90 minutes and restarts.
+5. **Set up the board: `START.cmd` again, pick 2.** When the auto sign-in window opens at the end, untick
+   "Users must enter a user name and password" so the board survives restarts. Restart, and the board opens
+   by itself.
+
+### What each option does, and doesn't
+
+| Option | Does | Doesn't |
+|---|---|---|
+| **1 Clean everything** | Deletes orphaned and superseded Office/Windows installer patches, the Windows Update cache and database, temp files, logs, crash dumps, caches, restore points, unneeded built-in apps. Turns off telemetry and (by your settings) location; forgets old Wi-Fi and VPN entries; shrinks the page file. Then restarts. | Set up or touch the board. Delete your documents or photos. Delete Office unless `settings.txt` says `DELETE_OFFICE=yes`. Clear IE cookies or site data. |
+| **2 Set up the wall board** | Copies the board to the tablet (or points it at your relay), opens it full screen at sign-in, never sleeps on the charger, daily restart, watchdog, night dimming, lockdown (sharing and remote access off), auto sign-in window. | Clean anything. Pin Start screen tiles (see [Start screen tiles](docs/START-TILES.md)). |
+| 3 Clean, one step at a time | The same cleaning as 1, but shows each step's size and asks. | Set up the board. |
+| 4 Report | A read-only report of where the space went, saved on the stick. | Change anything. |
+| 5 Windows Update | Opens Windows Update and explains the repeat-until-empty loop. | Install anything by itself. |
+| 6 Copy my feed | Copies `feed.js` or `feed.json` from the stick onto the board. | |
+| 7 Undo the board | Removes the board, its tasks and power settings. | Undo cleaning (deleted files are gone). |
 
 Everything it did is written to the stick's `reports` folder. To go back to a normal tablet: `START.cmd`,
 option 7. The full walkthrough, every step explained: [docs/CLEANUP.md](docs/CLEANUP.md).
@@ -136,6 +150,11 @@ doesn't fit on the first screen becomes a second screen, and the board pans betw
 | `signature` | Optional: a mirror from [Personal Signature](https://github.com/TaylorONeal/personal-signature), your own local portrait | `signature` |
 
 Guest mode (`#guest=1` in the URL, or `guest: true` in config) drops personal tiles when someone's over.
+
+**Start screen live tiles too.** With the relay, Windows 8.1's own Start screen can show your feed: pin **now**
+first (it rotates through your one thing, what's next, what surfaced, what's stuck and your main story), then
+any of the single-topic tiles. Windows makes you pin each one by hand from the touch Internet Explorer, not the
+full-screen board: [docs/START-TILES.md](docs/START-TILES.md).
 Write your own tile in about 20 lines: [docs/TILES.md](docs/TILES.md).
 
 ### Honest tiles
@@ -158,6 +177,10 @@ The full list, with the why behind each fix, is in [docs/LESSONS.md](docs/LESSON
 - **IE 11 on Windows RT can't talk to many modern HTTPS hosts** (no ECDHE-RSA with AES-GCM), but it can talk to
   Cloudflare. Hence the relay.
 - **PowerShell on Windows RT runs in Constrained Language mode.** No .NET tricks; cmdlets only.
+- **Never clear IE's cookies or site data on a paired board.** "Clear everything" in IE unpairs the wall. The
+  cleanup clears history and form data only.
+- **The full-screen board can't pin tiles.** Kiosk IE has no pin button; pin from the touch IE, one tile at a
+  time.
 
 ## For developers
 

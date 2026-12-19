@@ -20,6 +20,6 @@ npm run check   # ES5 parse, personal-data scan, tests
 
 - Browser code stays ES5 (it runs in IE 11). CSS stays IE 11-safe.
 - PowerShell stays Constrained Language-safe: cmdlets, operators, string methods; no `Add-Type`.
-- Anything that deletes files shows its size first, asks (unless the person chose "do everything"), and logs.
+- Anything that deletes files shows its size first, asks (unless the person chose "Clean everything"), and logs.
 - Sample data is fiction. Never add a real person, place, address or account.
 - Keep the voice plain and friendly. Lowercase tile labels, sentence-case everything else.

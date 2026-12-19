@@ -71,27 +71,36 @@ What a decade-old tablet taught us, from the reports and logs of actually cleani
 24. **Kiosk mode is `iexplore -k`,** started from the Startup folder after a 20-second wait for Wi-Fi.
 25. **Old IE leaks memory.** Restart IE once in the afternoon, restart the tablet once at night, and reload the
     page every few hours. A watchdog every 5 minutes reopens it after any crash.
-26. **Auto sign-in is the difference between a wall and a lock screen.** Without it, every restart (including the
+26. **Never clear IE's cookies or site data on a paired board.** IE's "delete browsing history" with
+    everything ticked (or `ClearMyTracksByProcess 255`) wipes the database where pairing lives, and the wall
+    goes back to asking to be paired. Clear history and form data only.
+27. **The full-screen board can't pin Start tiles.** Kiosk IE (`-k`) has no star or pin button, and Windows 8.1
+    pins one tile per tap sequence, by hand, from the touch IE: star, pin, Pin to Start. Give every pin page a
+    link back to the tile list so pinning five tiles doesn't mean relaunching IE five times. Lead with one
+    rotating tile; most people stop there.
+28. **Clean and set up are different jobs.** One button that does both hides what happened when something goes
+    wrong. Clean, restart, then set up.
+29. **Auto sign-in is the difference between a wall and a lock screen.** Without it, every restart (including the
     nightly one) stops at the password prompt.
 
 ## Scripting Windows RT
 
-27. **PowerShell runs in Constrained Language mode.** No `Add-Type`, no arbitrary .NET, limited COM. Stick to
+30. **PowerShell runs in Constrained Language mode.** No `Add-Type`, no arbitrary .NET, limited COM. Stick to
     cmdlets, operators, and methods on plain strings. `reg.exe`, `sc.exe`, `schtasks`, `netsh`, `powercfg`,
     `takeown` and `icacls` do the rest.
-28. **Not elevated means silently useless.** Most steps fail quietly without admin rights. Check for the high
+31. **Not elevated means silently useless.** Most steps fail quietly without admin rights. Check for the high
     integrity SID (`S-1-16-12288`) first and say so plainly.
-29. **One tap beats ten.** Every extra step on a tablet is a chance to stop halfway. One `START.cmd`, one
-    `settings.txt`, one "do everything", and reports written to the stick so you can read them later.
-30. **Don't eject the stick mid-run,** and wait for copies to finish before you pull it from your computer.
+32. **One tap beats ten.** Every extra step on a tablet is a chance to stop halfway. One `START.cmd`, one
+    `settings.txt`, one "Clean everything", and reports written to the stick so you can read them later.
+33. **Don't eject the stick mid-run,** and wait for copies to finish before you pull it from your computer.
 
 ## Design
 
-31. **One live tile moves at a time.** A wall where everything animates is a slot machine. Round-robin, one
+34. **One live tile moves at a time.** A wall where everything animates is a slot machine. Round-robin, one
     every few seconds, reads as calm.
-32. **Counts aren't content.** "3 tasks" on a wall tells you nothing. "Send the pitch by tonight because the
+35. **Counts aren't content.** "3 tasks" on a wall tells you nothing. "Send the pitch by tonight because the
     board meets Thursday" tells you what to do. Tiles carry the detail.
-33. **Stale data should look stale.** Old devices drop off Wi-Fi. If a tile can't say how old its data is, it
+36. **Stale data should look stale.** Old devices drop off Wi-Fi. If a tile can't say how old its data is, it
     shouldn't be on the wall.
-34. **Old batteries swell.** Keep it on the charger, but watch for a bulging case or a lifting screen, and retire
+37. **Old batteries swell.** Keep it on the charger, but watch for a bulging case or a lifting screen, and retire
     it if you see one.

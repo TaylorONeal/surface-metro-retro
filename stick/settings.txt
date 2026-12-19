@@ -28,7 +28,7 @@ BRIGHT_LEVEL=80
 
 # --- Cleanup choices ---
 # Delete Office RT (Word, Excel, PowerPoint, OneNote, Outlook) to win back about a gigabyte or more?
-# yes, no, or ask. "Do everything" treats ask as no. Windows RT has no uninstall: only a full reset brings it back.
+# yes, no, or ask. "Clean everything" treats ask as no. Windows RT has no uninstall: only a full reset brings it back.
 DELETE_OFFICE=ask
 # Forget every saved Wi-Fi network except the one you're on now? (yes/no)
 FORGET_OLD_WIFI=yes

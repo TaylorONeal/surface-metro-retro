@@ -1,4 +1,4 @@
-# Junk cleaner. Shows the size of each category and asks before deleting it ("do everything" takes the
+# Junk cleaner. Shows the size of each category and asks before deleting it ("Clean everything" takes the
 # suggested answer). Never touches your documents or photos. Logs everything to the stick's reports folder.
 if (-not $Settings) { . "$PSScriptRoot\common.ps1" }
 $start = FreeC

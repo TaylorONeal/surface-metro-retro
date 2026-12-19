@@ -1,0 +1,9 @@
+# Public links the maintainer chose to publish. check-public removes these from a line before it looks for
+# denylisted terms, so a handle inside the repo's own address isn't flagged. Everything else on the line is
+# still checked. One URL prefix per line.
+https://github.com/TaylorONeal/surface-metro-retro
+https://github.com/TaylorONeal/mirror-palace
+https://github.com/TaylorONeal/personal-signature
+https://tayloroneal.github.io/surface-metro-retro
+github.com/TaylorONeal/surface-metro-retro
+tayloroneal.github.io/surface-metro-retro

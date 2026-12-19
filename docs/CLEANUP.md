@@ -21,6 +21,12 @@ recovery images (you need the serial number under the kickstand): copy the image
 Volume Down while pressing Power, and reset from there. During setup, choose a **local account** ("Create a new
 account", then "Sign in without a Microsoft account"): a wall board doesn't need one.
 
+## The order
+
+`START.cmd` option 5 (update, repeat), then **option 1, "Clean everything"** (steps 2 to 4 below, then a
+restart), then **option 2, "Set up the wall board"** (steps 5 and 6). Option 1 only cleans. It never sets up or
+touches the board, and option 2 never deletes anything. Option 3 is option 1 with a question before each step.
+
 ## Step 0: Windows Update, until there's nothing left
 
 Do this first, and do it more than once.
@@ -69,11 +75,11 @@ the tablet this was built on it held about 6 GB, invisible to File Explorer and 
 4. **Office itself,** only if `DELETE_OFFICE=yes` in `settings.txt`, or `ask` and you type `office`. Windows RT
    has no uninstall for Office, so this takes ownership of the program folders and deletes them, removes the
    Start shortcuts, and stops Windows Update offering Office patches. Only a full Windows reset brings Office
-   back. "Do everything" treats `ask` as no.
+   back. "Clean everything" treats `ask` as no.
 
 ## Step 3: privacy
 
-`stick/tools/privacy.ps1`. Runs as one block after you type `go` (or automatically in "do everything").
+`stick/tools/privacy.ps1`. Runs as one block after you type `go` (or automatically in "Clean everything").
 
 1. **Location off and wiped** (`LOCATION_OFF=yes`): the location service disabled, location policies set, the
    location provider's stored data deleted. The board uses the latitude and longitude from `settings.txt`.
@@ -82,8 +88,9 @@ the tablet this was built on it held about 6 GB, invisible to File Explorer and 
    the scheduled tasks that collect and send that data disabled; queued reports deleted.
 3. **Logs wiped and capped:** every event log cleared and the main ones capped at 1 MB; servicing, setup, trace,
    sleep-study, resource-usage and crash files deleted.
-4. **Activity history:** recent files, jump lists, prefetch, thumbnails, IE history, cache, cookies and form
-   data, typed paths and run history, and input personalization data. Recent-file tracking off.
+4. **Activity history:** recent files, jump lists, prefetch, thumbnails, IE history and saved form data, typed
+   paths and run history, and input personalization data. Recent-file tracking off. **IE cookies and site data
+   are kept on purpose:** a paired board keeps its pairing there, and wiping them unpairs the wall.
 5. **VPN and network history:** VPN and dial-up phonebook entries and their logs; every saved Wi-Fi network
    except the one you're on (`FORGET_OLD_WIFI=yes`); the network history list. Your current Wi-Fi comes back
    as a new Public network.
@@ -97,7 +104,8 @@ the tablet this was built on it held about 6 GB, invisible to File Explorer and 
 
 ## Step 4: junk
 
-`stick/tools/clean.ps1`. Shows each category's size and asks (Enter takes the suggested answer).
+`stick/tools/clean.ps1`. Shows each category's size and asks (Enter takes the suggested answer; "Clean
+everything" takes it for you).
 
 Temp files; crash dumps and error reports; servicing and setup logs; web and thumbnail caches; the Recycle Bin;
 old Windows copies from the 8 to 8.1 upgrade; random-hex update leftovers; the Windows Update download cache
@@ -134,8 +142,9 @@ self-healing parts: a watchdog that reopens the board every 5 minutes if IE clos
 
 ## Afterwards
 
-- The tablet restarts two minutes after "do everything" finishes (cancel with `shutdown /a`). Some space only
-  comes back after that restart (page file, locked files). Run option 3 once more after it if you like.
+- The tablet restarts two minutes after "Clean everything" finishes (cancel with `shutdown /a`). Some space
+  only comes back after that restart (page file, locked files). Then run option 2 to set up the board.
+- Start screen live tiles are a separate, by-hand step: [START-TILES.md](START-TILES.md).
 - Reports for every step are in the stick's `reports` folder.
 - New feed from your agent: put `feed.js` or `feed.json` on the stick, option 6.
 - Back to a normal tablet: option 7. Cleanup and privacy changes stay; the board, its tasks and its power

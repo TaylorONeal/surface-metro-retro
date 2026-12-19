@@ -7,12 +7,13 @@ cls
 echo.
 echo   S U R F A C E   M E T R O   R E T R O
 echo.
-echo   Before anything else: run Windows Update until it says there is nothing left (option 5).
+echo   Order: 5 first (Windows Update, until nothing is left), then 1, then 2.
 echo   Keep the tablet on the charger. Tap Yes when Windows asks for permission.
 echo.
-echo   1  Do everything (recommended): clean up, set up the wall board, lock it down, restart
-echo   2  Set up the wall board only
-echo   3  Clean up only (shows each step's size and asks first)
+echo   1  Clean everything: junk, hidden Office patches, privacy. Yes to all, then restart.
+echo      (Cleans only. Does NOT set up the board.)
+echo   2  Set up the wall board: full-screen board at sign-in, lockdown, night dimming
+echo   3  Clean, one step at a time (shows each step's size and asks first)
 echo   4  Report: where did my space go? (changes nothing)
 echo   5  Windows Update helper
 echo   6  Copy my new feed from this stick to the board
@@ -22,7 +23,7 @@ echo.
 choice /c 1234567Q /n /m "  Pick one: "
 set PICK=%errorlevel%
 if %PICK%==8 goto :eof
-if %PICK%==1 set MODE=everything
+if %PICK%==1 set MODE=cleanall
 if %PICK%==2 set MODE=board
 if %PICK%==3 set MODE=clean
 if %PICK%==4 set MODE=report

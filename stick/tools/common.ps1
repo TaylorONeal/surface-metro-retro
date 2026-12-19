@@ -7,7 +7,7 @@ $Reports = Join-Path $Stick 'reports'
 if (-not (Test-Path $Reports)) { New-Item -ItemType Directory -Path $Reports | Out-Null }
 if (-not $script:Log) { $script:Log = Join-Path $Reports ('log-' + (Get-Date -Format 'yyyy-MM-dd_HHmm') + '.txt') }
 
-# "Do everything" sets this so yes/no questions take their suggested answer without waiting.
+# "Clean everything" sets this so yes/no questions take their suggested answer without waiting.
 function AutoYes { $env:RETRO_ALL -eq '1' }
 
 function GB($bytes) { if (-not $bytes) { $bytes = 0 }; '{0,7:N2} GB' -f ($bytes / 1GB) }
@@ -37,9 +37,9 @@ $Settings = ReadSettings
 function Setting($name, $default) { $v = $Settings[$name]; if ($v) { $v } else { $default } }
 function SettingYes($name, $default) { (Setting $name $default) -match '^(y|yes|true|1)$' }
 
-# Yes/no question. Enter takes the suggested answer; "do everything" answers it automatically.
+# Yes/no question. Enter takes the suggested answer; "Clean everything" answers it automatically.
 function Ask($question, $defaultYes) {
-  if (AutoYes) { $word = 'no'; if ($defaultYes) { $word = 'yes' }; Say ($question + ' -> ' + $word + ' (do everything)'); return $defaultYes }
+  if (AutoYes) { $word = 'no'; if ($defaultYes) { $word = 'yes' }; Say ($question + ' -> ' + $word + ' (clean everything)'); return $defaultYes }
   $hint = '[Y/n]'; if (-not $defaultYes) { $hint = '[y/N]' }
   $a = Read-Host ($question + ' ' + $hint)
   if ($a -eq '') { return $defaultYes }

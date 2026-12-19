@@ -44,7 +44,14 @@ export function loadDenylist(env = process.env, root = ROOT) {
   return terms.map((t) => t.trim()).filter((t) => t && !t.startsWith('#') && t.length >= 3);
 }
 
-export function scanText(path, text, deny = []) {
+export function loadPublicLinks(root = ROOT) {
+  const file = join(root, 'scripts', 'public-links.txt');
+  if (!existsSync(file)) return [];
+  return readFileSync(file, 'utf8').split('\n').map((t) => t.trim()).filter((t) => t && !t.startsWith('#'))
+    .sort((a, b) => b.length - a.length);
+}
+
+export function scanText(path, text, deny = [], links = []) {
   const hits = [];
   const lines = text.split('\n');
   const denyRes = deny.map((t) => ({ t, re: new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }));
@@ -57,12 +64,14 @@ export function scanText(path, text, deny = []) {
       }
     }
     // Never print the denylisted term itself: CI logs are public too.
-    for (const d of denyRes) if (d.re.test(line)) hits.push({ path, line: i + 1, what: 'denylisted term', match: '(hidden)' });
+    let rest = line;
+    for (const l of links) rest = rest.split(l).join(' ');
+    for (const d of denyRes) if (d.re.test(rest)) hits.push({ path, line: i + 1, what: 'denylisted term', match: '(hidden)' });
   });
   return hits;
 }
 
-export function scanFiles(files, read, deny) {
+export function scanFiles(files, read, deny, links = loadPublicLinks()) {
   const hits = [];
   for (const f of files) {
     if (FORBIDDEN_FILES.some((re) => re.test(f))) { hits.push({ path: f, line: 0, what: 'file must not be committed', match: f }); continue; }
@@ -70,7 +79,7 @@ export function scanFiles(files, read, deny) {
     let text;
     try { text = read(f); } catch { continue; }
     if (text.includes('\u0000')) continue;
-    hits.push(...scanText(f, text, deny));
+    hits.push(...scanText(f, text, deny, links));
   }
   return hits;
 }

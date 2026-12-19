@@ -61,7 +61,19 @@ curl -X PUT https://retro.<your-subdomain>.workers.dev/feed \
 Or `node scripts/push-feed.mjs feed.json` with `RETRO_RELAY` and `RETRO_WRITE_TOKEN` set. Your agent can run
 that on a schedule: see [docs/FOR-YOUR-AGENT.md](../docs/FOR-YOUR-AGENT.md).
 
+## Start screen tiles (optional)
+
+Set `TILE_KEYS` (secret) to the hash of a tile key from `node scripts/pair.mjs`, then pin from touch IE at
+`https://retro.<your-subdomain>.workers.dev/pin/<tile key>/`. The key unlocks only short tile text; people and
+signature are never included. Full steps: [docs/START-TILES.md](../docs/START-TILES.md).
+
+| Path | What happens |
+|---|---|
+| `GET /pin/<tile key>/` | List of tiles you can pin, with how-to steps. |
+| `GET /pin/<tile key>/<name>` | One tile's pin page (live-tile meta tags, back link). |
+| `GET /tile/<tile key>/<name>/<1-5>` | Tile XML the Start screen polls every 30 minutes. |
+
 ## Revoke
 
 Remove a device's hash from `DEVICE_TOKENS` and it reads nothing. Rotate the write token by changing
-`WRITE_TOKEN_HASH`.
+`WRITE_TOKEN_HASH`. Revoke a tile key by removing its hash from `TILE_KEYS`.
