@@ -34,7 +34,10 @@ DELETE_OFFICE=ask
 FORGET_OLD_WIFI=yes
 # Turn off location and wipe its history? The board uses the LAT/LON above, so it doesn't need location. (yes/no)
 LOCATION_OFF=yes
-# Remove built-in apps a wall board doesn't need (Mail, Bing apps, Xbox, Music, Video, the preinstalled VPN apps...)? (yes/no)
+# Remove built-in apps a wall board doesn't need (Mail, Bing apps, Xbox, Music, Video, Camera, Photos, the preinstalled VPN apps...)?
+# Their Start tiles go with them. (yes/no)
 REMOVE_APPS=yes
+# Turn the Store off (it can't be uninstalled; this blocks it and stops app auto-downloads)? (yes/no)
+BLOCK_STORE=no
 # Open the auto sign-in window at the end of board setup so the board survives restarts? (yes/no)
 AUTO_SIGNIN=yes

@@ -111,9 +111,9 @@ Temp files; crash dumps and error reports; servicing and setup logs; web and thu
 old Windows copies from the 8 to 8.1 upgrade; random-hex update leftovers; the Windows Update download cache
 (services stopped first); Microsoft's own `OfficeRTCleanup.exe` if present; restore points and shadow copies
 (deleted and capped at 300 MB); hibernation; built-in apps a wall doesn't need (`REMOVE_APPS=yes`: Mail,
-Calendar, People, the Bing apps, Xbox, Music, Video, Skype, Reader, Help, Camera, Alarms, Scan, Sound Recorder,
+Calendar, People, the Bing apps, Xbox, Music, Video, Skype, Reader, Help, Camera, Photos, Alarms, Scan, Sound Recorder,
 Reading List, the OneNote app, the built-in VPN plug-ins, plus the hidden copies Windows keeps to reinstall them;
-the Store, Settings and Internet Explorer stay); search indexing; event logs; the installer patch baseline cache
+the Store, Settings and Internet Explorer stay; removed apps take their Start tiles with them, and `BLOCK_STORE=yes` turns the Store off); search indexing; event logs; the installer patch baseline cache
 (asks, default no); and the component store cleanup (asks, default no, up to an hour).
 
 ## Step 5: the board
@@ -144,7 +144,7 @@ self-healing parts: a watchdog that reopens the board every 5 minutes if IE clos
 
 - The tablet restarts two minutes after "Clean everything" finishes (cancel with `shutdown /a`). Some space
   only comes back after that restart (page file, locked files). Then run option 2 to set up the board.
-- Start screen live tiles are a separate, by-hand step: [START-TILES.md](START-TILES.md).
+- The Start screen live tile is a separate, by-hand step: [START-TILES.md](START-TILES.md).
 - Reports for every step are in the stick's `reports` folder.
 - New feed from your agent: put `feed.js` or `feed.json` on the stick, option 6.
 - Back to a normal tablet: option 7. Cleanup and privacy changes stay; the board, its tasks and its power

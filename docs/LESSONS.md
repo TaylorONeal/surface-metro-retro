@@ -76,8 +76,10 @@ What a decade-old tablet taught us, from the reports and logs of actually cleani
     goes back to asking to be paired. Clear history and form data only.
 27. **The full-screen board can't pin Start tiles.** Kiosk IE (`-k`) has no star or pin button, and Windows 8.1
     pins one tile per tap sequence, by hand, from the touch IE: star, pin, Pin to Start. Give every pin page a
-    link back to the tile list so pinning five tiles doesn't mean relaunching IE five times. Lead with one
-    rotating tile; most people stop there.
+    link back so you don't relaunch IE. Three more surprises from the real tablet: the pin lands in the **Apps**
+    list, not on Start (pin it from there); IE keeps **one pinned site per address**, so lead with one rotating
+    tile; and a page without `msapplication-square150x150logo` and friends pins as its **favicon** with no live
+    text. Removing an app removes its tile; Store and SkyDrive tiles only come off by hand.
 28. **Clean and set up are different jobs.** One button that does both hides what happened when something goes
     wrong. Clean, restart, then set up.
 29. **Auto sign-in is the difference between a wall and a lock screen.** Without it, every restart (including the

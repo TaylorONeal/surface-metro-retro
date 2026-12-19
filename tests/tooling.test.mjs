@@ -104,3 +104,20 @@ test('check-public: chosen public links are not flagged, the rest of the line st
   assert.equal(scanText('x', 'see https://github.com/Zebulon/board for code', ['zebulon'], links).length, 0);
   assert.equal(scanText('x', 'see https://github.com/Zebulon/board, by Zebulon', ['zebulon'], links).length, 1);
 });
+
+test('relay pin page carries its own tile icons and live-tile polling; icons are real PNGs', async () => {
+  const worker = (await import('../relay/worker.js')).default;
+  const { createHash } = await import('node:crypto');
+  const key = 'abcdefghijklmnop';
+  const env = { TILE_KEYS: createHash('sha256').update(key).digest('hex'), FEED: { get: async () => null } };
+  const res = await worker.fetch(new Request('https://retro.example.workers.dev/pin/' + key + '/'), env);
+  const body = await res.text();
+  assert.equal(res.status, 200);
+  for (const m of ['msapplication-square150x150logo', 'msapplication-wide310x150logo', 'msapplication-TileImage', 'polling-uri=', 'Apps']) assert.ok(body.includes(m), m);
+  const png = await worker.fetch(new Request('https://retro.example.workers.dev/tile-icon/150.png'), env);
+  const bytes = new Uint8Array(await png.arrayBuffer());
+  assert.equal(png.headers.get('content-type'), 'image/png');
+  assert.deepEqual(Array.from(bytes.slice(1, 4)), [80, 78, 71]);
+  const bad = await worker.fetch(new Request('https://retro.example.workers.dev/pin/wrongwrongwrong/'), env);
+  assert.equal(bad.status, 404);
+});

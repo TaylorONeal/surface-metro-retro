@@ -11,4 +11,6 @@ reg.exe delete 'HKCU\Software\Policies\Microsoft\Windows\EdgeUI' /f 2>$null | Ou
 reg.exe delete 'HKLM\SOFTWARE\Policies\Microsoft\Windows\EdgeUI' /f 2>$null | Out-Null
 Pol 'HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications' 'ToastEnabled' 1
 Say '  Board removed, power settings back to default, charms and notifications back on.'
+reg.exe delete 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /f 2>$null | Out-Null
+Say '  Store unblocked if BLOCK_STORE had turned it off. Removed apps come back from the Store.'
 Say '  To turn auto sign-in off again: Win+R, netplwiz, tick "Users must enter a user name and password".'

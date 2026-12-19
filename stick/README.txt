@@ -7,7 +7,7 @@ SURFACE METRO RETRO STICK
    It only cleans: 30 to 90 minutes on a Surface RT, then it restarts.
 5. After the restart, START.cmd again, pick 2 (Set up the wall board). Restart once more and the board opens.
 
-Start screen live tiles are pinned by hand from the touch Internet Explorer: see docs/START-TILES.md.
+The Start screen live tile is pinned by hand from the touch Internet Explorer: see docs/START-TILES.md.
 Reports land in the "reports" folder on this stick. Nothing touches your documents or photos,
 except the local SkyDrive copy (only after sync is switched off, so your online files are safe) and Office if you say yes.
 

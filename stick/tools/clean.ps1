@@ -59,12 +59,12 @@ if (Test-Path C:\hiberfil.sys) { if (Ask ('  hiberfil.sys is ' + (GB (Get-Item C
 # 7. Built-in apps you don't use, plus the hidden copies Windows keeps to reinstall them.
 Head 'Built-in apps'
 if (-not (SettingYes 'REMOVE_APPS' 'yes')) { Say '  settings.txt says REMOVE_APPS=no, keeping them.' } else {
-$appPattern = 'windowscommunicationsapps|Bing|Zune|Xbox|Skype|SkyDrive|Reader|HelpAndTips|Camera|WindowsAlarms|WindowsScan|WindowsSoundRecorder|ReadingList|WindowsReadingList|Getstarted|MoCamera|FreshPaint|Office.OneNote|CheckPoint|f5\.vpn|JunosPulse|Juniper|SonicWALL|VPN|Amazon'
+$appPattern = 'windowscommunicationsapps|Bing|Zune|Xbox|Skype|SkyDrive|Reader|HelpAndTips|Camera|WindowsAlarms|WindowsScan|WindowsSoundRecorder|ReadingList|WindowsReadingList|Getstarted|MoCamera|FreshPaint|Office.OneNote|CheckPoint|f5\.vpn|JunosPulse|Juniper|SonicWALL|VPN|Amazon|Windows\.Photos|WindowsCamera'
 $apps = Get-AppxPackage | Where-Object { $_.Name -match $appPattern }
 $prov = Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -match $appPattern }
-Say '  These would be removed (Mail/Calendar/People, Bing news/sports/finance/travel/food/health/weather, Xbox, Music/Video, Skype, Reader, Help, Camera, Alarms, Scan, Sound Recorder, Reading List, OneNote app, preinstalled corporate VPN apps, Amazon):'
+Say '  These would be removed (Mail/Calendar/People, Bing news/sports/finance/travel/food/health/weather, Xbox, Music/Video, Skype, Reader, Help, Camera, Alarms, Scan, Sound Recorder, Reading List, OneNote app, preinstalled corporate VPN apps, Amazon, Photos):'
 $apps | ForEach-Object { Say ('    ' + $_.Name) }
-Say ('  Plus ' + @($prov).Count + ' hidden reinstall copies. Store, Settings and Internet Explorer are kept.')
+Say ('  Plus ' + @($prov).Count + ' hidden reinstall copies. Store, Settings and Internet Explorer are kept. Removed apps take their Start tiles with them.')
 if (Ask '  Remove them?' $true) {
   $b = FreeC
   $apps | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName }

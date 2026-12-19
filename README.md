@@ -72,7 +72,7 @@ takes about as long. More on the design rules this board follows: [docs/METRO.md
 | Option | Does | Doesn't |
 |---|---|---|
 | **1 Clean everything** | Deletes orphaned and superseded Office/Windows installer patches, the Windows Update cache and database, temp files, logs, crash dumps, caches, restore points, unneeded built-in apps. Turns off telemetry and (by your settings) location; forgets old Wi-Fi and VPN entries; shrinks the page file. Then restarts. | Set up or touch the board. Delete your documents or photos. Delete Office unless `settings.txt` says `DELETE_OFFICE=yes`. Clear IE cookies or site data. |
-| **2 Set up the wall board** | Copies the board to the tablet (or points it at your relay), opens it full screen at sign-in, never sleeps on the charger, daily restart, watchdog, night dimming, lockdown (sharing and remote access off), auto sign-in window. | Clean anything. Pin Start screen tiles (see [Start screen tiles](docs/START-TILES.md)). |
+| **2 Set up the wall board** | Copies the board to the tablet (or points it at your relay), opens it full screen at sign-in, never sleeps on the charger, daily restart, watchdog, night dimming, lockdown (sharing and remote access off), auto sign-in window. | Clean anything. Pin the Start screen tile (see [Start screen tile](docs/START-TILES.md)). |
 | 3 Clean, one step at a time | The same cleaning as 1, but shows each step's size and asks. | Set up the board. |
 | 4 Report | A read-only report of where the space went, saved on the stick. | Change anything. |
 | 5 Windows Update | Opens Windows Update and explains the repeat-until-empty loop. | Install anything by itself. |
@@ -151,10 +151,10 @@ doesn't fit on the first screen becomes a second screen, and the board pans betw
 
 Guest mode (`#guest=1` in the URL, or `guest: true` in config) drops personal tiles when someone's over.
 
-**Start screen live tiles too.** With the relay, Windows 8.1's own Start screen can show your feed: pin **now**
-first (it rotates through your one thing, what's next, what surfaced, what's stuck and your main story), then
-any of the single-topic tiles. Windows makes you pin each one by hand from the touch Internet Explorer, not the
-full-screen board: [docs/START-TILES.md](docs/START-TILES.md).
+**A Start screen live tile too.** With the relay, Windows 8.1's own Start screen can show your feed. Pin **now**:
+it rotates through your one thing, what's next, what surfaced, what's stuck and your main story. IE keeps one
+pinned site per address, so it's one tile per relay. Pin it by hand from the touch Internet Explorer (it lands in
+Apps first), not the full-screen board: [docs/START-TILES.md](docs/START-TILES.md).
 Write your own tile in about 20 lines: [docs/TILES.md](docs/TILES.md).
 
 ### Honest tiles
@@ -179,8 +179,8 @@ The full list, with the why behind each fix, is in [docs/LESSONS.md](docs/LESSON
 - **PowerShell on Windows RT runs in Constrained Language mode.** No .NET tricks; cmdlets only.
 - **Never clear IE's cookies or site data on a paired board.** "Clear everything" in IE unpairs the wall. The
   cleanup clears history and form data only.
-- **The full-screen board can't pin tiles.** Kiosk IE has no pin button; pin from the touch IE, one tile at a
-  time.
+- **The full-screen board can't pin tiles.** Kiosk IE has no pin button; pin from the touch IE. The pin goes to
+  Apps first, IE allows one pinned site per address, and a page without tile icons pins as its favicon.
 
 ## For developers
 

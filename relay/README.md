@@ -61,15 +61,17 @@ curl -X PUT https://retro.<your-subdomain>.workers.dev/feed \
 Or `node scripts/push-feed.mjs feed.json` with `RETRO_RELAY` and `RETRO_WRITE_TOKEN` set. Your agent can run
 that on a schedule: see [docs/FOR-YOUR-AGENT.md](../docs/FOR-YOUR-AGENT.md).
 
-## Start screen tiles (optional)
+## Start screen tile (optional)
 
 Set `TILE_KEYS` (secret) to the hash of a tile key from `node scripts/pair.mjs`, then pin from touch IE at
-`https://retro.<your-subdomain>.workers.dev/pin/<tile key>/`. The key unlocks only short tile text; people and
+`https://retro.<your-subdomain>.workers.dev/pin/<tile key>/`. IE keeps one pinned site per address, so that's
+one live tile per relay; pinning lands it in Apps first. The key unlocks only short tile text; people and
 signature are never included. Full steps: [docs/START-TILES.md](../docs/START-TILES.md).
 
 | Path | What happens |
 |---|---|
-| `GET /pin/<tile key>/` | List of tiles you can pin, with how-to steps. |
+| `GET /pin/<tile key>/` | The pinnable "now" tile page, with how-to steps and topic alternatives. |
+| `GET /tile-icon/<70\|150\|wide\|310\|144>.png` | The tile's own icon (so it doesn't pin the favicon). |
 | `GET /pin/<tile key>/<name>` | One tile's pin page (live-tile meta tags, back link). |
 | `GET /tile/<tile key>/<name>/<1-5>` | Tile XML the Start screen polls every 30 minutes. |
 

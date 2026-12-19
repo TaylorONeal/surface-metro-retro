@@ -143,6 +143,15 @@ if ($already) {
   Say '  the local copy gets deleted on the NEXT run: restart, then run the cleanup (START.cmd, 3) again.'
 }
 
+Head '10. Store, and the Start tiles a script can''t remove'
+if (SettingYes 'BLOCK_STORE' 'no') {
+  Pol 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' 'RemoveWindowsStore' 1
+  Pol 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' 'AutoDownload' 2
+  Say '  Store turned off and app auto-downloads stopped (BLOCK_STORE=yes).'
+} else { Say '  settings.txt says BLOCK_STORE=no, Store left alone.' }
+Say '  Removed apps take their tiles with them. Store and SkyDrive are part of Windows, and Windows 8.1 lets'
+Say '  only you unpin tiles: on Start, swipe down on each tile (or right-click) to select several, then Unpin from Start.'
+
 Head 'Done'
 $end = FreeC
 Say ('Free space: ' + (GB $start) + ' before, ' + (GB $end) + ' now (' + (GB ($end - $start)) + ' freed, more after restart).')
