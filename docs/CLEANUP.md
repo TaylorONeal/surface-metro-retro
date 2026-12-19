@@ -23,15 +23,19 @@ account", then "Sign in without a Microsoft account"): a wall board doesn't need
 
 ## The order
 
-`START.cmd` option 5 (update, repeat), then **option 1, "Clean everything"** (steps 2 to 4 below, then a
-restart), then **option 2, "Set up the wall board"** (steps 5 and 6). Option 1 only cleans. It never sets up or
-touches the board, and option 2 never deletes anything. Option 3 is option 1 with a question before each step.
+`START.cmd` option 6 (update, repeat), then **option 1, "Set up everything"**: the board and hardening first
+(steps 5 and 6, a few minutes), then the cleanup (steps 2 to 4) with every question taking its suggested answer,
+then one restart. The board opens by itself after it. That's the whole job.
+
+The pieces are also there on their own: option 2 sets up the board only (and is the fix for a board that stopped
+opening), option 3 cleans only and never touches the board, option 4 is the cleanup with a question before each
+step.
 
 ## Step 0: Windows Update, until there's nothing left
 
 Do this first, and do it more than once.
 
-1. On the tablet: `START.cmd` option 5, or Control Panel, Windows Update. Check for updates.
+1. On the tablet: `START.cmd` option 6, or Control Panel, Windows Update. Check for updates.
 2. Install everything offered, important and optional.
 3. **Restart**, even if it doesn't ask.
 4. Check again. Repeat until it says no updates are available **twice in a row**.
@@ -43,7 +47,7 @@ current Surface RT is on Windows RT 8.1 Update 3, build 9600, with nothing offer
 Why first: every round leaves downloads, logs and superseded patches behind. The cleanup removes exactly those.
 Clean first and update after, and you're cleaning twice.
 
-If Windows Update stalls at 0% or fails with an error code, run the cleanup's Windows Update steps (option 3,
+If Windows Update stalls at 0% or fails with an error code, run the cleanup's Windows Update steps (option 4,
 "Windows Update download cache" and "Windows Update database"), restart, and try again. That reset fixes most
 stuck updates.
 
@@ -52,7 +56,7 @@ on its own, and with Office gone (if you chose that) there is nothing left for i
 
 ## Step 1: the report (optional, changes nothing)
 
-`START.cmd` option 4 walks the whole drive and writes `reports/report-<date>.txt` on the stick: drive and
+`START.cmd` option 5 walks the whole drive and writes `reports/report-<date>.txt` on the stick: drive and
 partition sizes, the top-level files (page file, hibernation file), known hiding spots with their sizes, saved
 Wi-Fi networks and VPN entries, installed apps, the biggest folders and files, folders Windows refused to open,
 and what the component store could reclaim. Takes 10 to 30 minutes. Hand the report to your agent if you want a
@@ -75,11 +79,11 @@ the tablet this was built on it held about 6 GB, invisible to File Explorer and 
 4. **Office itself,** only if `DELETE_OFFICE=yes` in `settings.txt`, or `ask` and you type `office`. Windows RT
    has no uninstall for Office, so this takes ownership of the program folders and deletes them, removes the
    Start shortcuts, and stops Windows Update offering Office patches. Only a full Windows reset brings Office
-   back. "Clean everything" treats `ask` as no.
+   back. "Set up everything" and "Clean everything" treat `ask` as no.
 
 ## Step 3: privacy
 
-`stick/tools/privacy.ps1`. Runs as one block after you type `go` (or automatically in "Clean everything").
+`stick/tools/privacy.ps1`. Runs as one block after you type `go` (or automatically in options 1 and 3).
 
 1. **Location off and wiped** (`LOCATION_OFF=yes`): the location service disabled, location policies set, the
    location provider's stored data deleted. The board uses the latitude and longitude from `settings.txt`.
@@ -121,13 +125,23 @@ the Store, Settings and Internet Explorer stay; removed apps take their Start ti
 `stick/tools/board-setup.ps1`
 
 Copies the board to `C:\Board\web`, writes `settings.js` from `settings.txt`, copies your `feed.js` if the stick
-has one, and sets the tablet up as a wall: never sleep on the charger, IE opens the board full screen (kiosk
-mode) 20 seconds after sign-in, no IE crash-restore or first-run prompts, pages opened from disk may run their
-scripts, a daily restart (`RESTART_AT`), and finally the auto sign-in window. With `BOARD_URL` set it opens
-your relay instead, paired with `DEVICE_TOKEN`.
+has one, and sets the tablet up as a wall: never sleep on the charger, sign-in goes to the desktop instead of
+Start (Windows 8.1 otherwise opens startup programs behind the Start screen, where nobody sees them), no
+startup delay and no lock screen picture, IE opens the board full screen (kiosk mode) right after sign-in, no IE
+crash-restore, first-run or default-browser prompts, pages opened from disk may run their scripts, a daily
+restart (`RESTART_AT`), and the auto sign-in window if auto sign-in isn't already on.
+
+With `BOARD_URL` set it opens your relay instead. The device token rides in the launch address's `#` fragment
+on every start, so the board re-pairs itself even if IE's storage is ever cleared, and the launcher waits until
+Windows reports a working internet connection (up to 3 minutes) so a slow Wi-Fi after the daily restart can't
+leave an error page on the wall. `BOARD_URL` may include a path (`https://relay.example/board`); it's used as
+written. With `BOARD_URL` set the stick doesn't need a `board` folder.
+
+If `tools\local.ps1` exists on the stick, it runs at the end of board setup: a place for your own extra steps.
+Nothing ships in it.
 
 To get out of the board, plug in a keyboard (the Touch Cover works) and press Alt+F4, then Windows key. The
-watchdog reopens it within 5 minutes; to stop that for good, run option 7. Edge swipes are switched off by the
+watchdog reopens it within 5 minutes; to stop that for good, run option 8. Edge swipes are switched off by the
 hardening step so a passing hand can't close the board.
 
 ## Step 6: hardening
@@ -142,12 +156,12 @@ self-healing parts: a watchdog that reopens the board every 5 minutes if IE clos
 
 ## Afterwards
 
-- The tablet restarts two minutes after "Clean everything" finishes (cancel with `shutdown /a`). Some space
-  only comes back after that restart (page file, locked files). Then run option 2 to set up the board.
-- The Start screen live tile is a separate, by-hand step: [START-TILES.md](START-TILES.md).
+- The tablet restarts two minutes after the cleanup finishes (cancel with `shutdown /a`). Some space only comes
+  back after that restart (page file, locked files). The board opens by itself after sign-in.
+- Board not showing after a restart? Run option 2. It's safe to repeat and rewrites everything the board needs.
 - Reports for every step are in the stick's `reports` folder.
-- New feed from your agent: put `feed.js` or `feed.json` on the stick, option 6.
-- Back to a normal tablet: option 7. Cleanup and privacy changes stay; the board, its tasks and its power
+- New feed from your agent: put `feed.js` or `feed.json` on the stick, option 7.
+- Back to a normal tablet: option 8. Cleanup and privacy changes stay; the board, its tasks and its power
   settings go.
 
 ## Not a Surface RT?

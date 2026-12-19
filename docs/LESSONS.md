@@ -68,41 +68,45 @@ What a decade-old tablet taught us, from the reports and logs of actually cleani
     every browser file as ES5 so nothing slips in.
 23. **Pages opened from disk need the Mark of the Web.** The `<!-- saved from url=(0014)about:internet -->` line
     lets IE run a local page's scripts without the "allow blocked content" bar.
-24. **Kiosk mode is `iexplore -k`,** started from the Startup folder after a 20-second wait for Wi-Fi.
+24. **Kiosk mode is `iexplore -k`,** started from the Startup folder. Wait for Windows to report a working
+    internet connection first, not a fixed number of seconds: IE opened offline shows an error page and never
+    retries. Windows 8.1 also signs in to the Start screen and runs startup programs on the desktop behind it,
+    so sign in straight to the desktop (`Explorer\StartPage\OpenAtLogon = 0`) or the board opens unseen.
 25. **Old IE leaks memory.** Restart IE once in the afternoon, restart the tablet once at night, and reload the
     page every few hours. A watchdog every 5 minutes reopens it after any crash.
 26. **Never clear IE's cookies or site data on a paired board.** IE's "delete browsing history" with
     everything ticked (or `ClearMyTracksByProcess 255`) wipes the database where pairing lives, and the wall
     goes back to asking to be paired. Clear history and form data only.
-27. **The full-screen board can't pin Start tiles.** Kiosk IE (`-k`) has no star or pin button, and Windows 8.1
-    pins one tile per tap sequence, by hand, from the touch IE: star, pin, Pin to Start. Give every pin page a
-    link back so you don't relaunch IE. Three more surprises from the real tablet: the pin lands in the **Apps**
-    list, not on Start (pin it from there); IE keeps **one pinned site per address**, so lead with one rotating
-    tile; and a page without `msapplication-square150x150logo` and friends pins as its **favicon** with no live
-    text. Removing an app removes its tile; Store and SkyDrive tiles only come off by hand.
-28. **Clean and set up are different jobs.** One button that does both hides what happened when something goes
-    wrong. Clean, restart, then set up.
-29. **Auto sign-in is the difference between a wall and a lock screen.** Without it, every restart (including the
+27. **Put the pairing in the launch address, not only in the browser.** IE's storage is one "clear history" away
+    from empty. The launcher carries the device token in the `#` fragment (never sent to a server), so every
+    start re-pairs. A board that asks to be paired after a cleanup is a setup bug, not a user step.
+28. **The dashboard is the board, not Start tiles.** We built pinned live tiles and dropped them: kiosk IE can't
+    pin, IE allows one pinned site per address, the pin lands in Apps, icons freeze at pin time, and a tile
+    without a live poll is a coloured square with a letter. Ten identical squares is not a dashboard.
+29. **One button that ends on a working board.** Set up first (minutes), clean second (an hour), restart once,
+    and the board comes back by itself. Splitting it into "clean, restart, then set up" meant people stopped
+    after the first half and had a clean tablet with no board.
+30. **Auto sign-in is the difference between a wall and a lock screen.** Without it, every restart (including the
     nightly one) stops at the password prompt.
 
 ## Scripting Windows RT
 
-30. **PowerShell runs in Constrained Language mode.** No `Add-Type`, no arbitrary .NET, limited COM. Stick to
+31. **PowerShell runs in Constrained Language mode.** No `Add-Type`, no arbitrary .NET, limited COM. Stick to
     cmdlets, operators, and methods on plain strings. `reg.exe`, `sc.exe`, `schtasks`, `netsh`, `powercfg`,
     `takeown` and `icacls` do the rest.
-31. **Not elevated means silently useless.** Most steps fail quietly without admin rights. Check for the high
+32. **Not elevated means silently useless.** Most steps fail quietly without admin rights. Check for the high
     integrity SID (`S-1-16-12288`) first and say so plainly.
-32. **One tap beats ten.** Every extra step on a tablet is a chance to stop halfway. One `START.cmd`, one
-    `settings.txt`, one "Clean everything", and reports written to the stick so you can read them later.
-33. **Don't eject the stick mid-run,** and wait for copies to finish before you pull it from your computer.
+33. **One tap beats ten.** Every extra step on a tablet is a chance to stop halfway. One `START.cmd`, one
+    `settings.txt`, one "Set up everything", and reports written to the stick so you can read them later.
+34. **Don't eject the stick mid-run,** and wait for copies to finish before you pull it from your computer.
 
 ## Design
 
-34. **One live tile moves at a time.** A wall where everything animates is a slot machine. Round-robin, one
+35. **One live tile moves at a time.** A wall where everything animates is a slot machine. Round-robin, one
     every few seconds, reads as calm.
-35. **Counts aren't content.** "3 tasks" on a wall tells you nothing. "Send the pitch by tonight because the
+36. **Counts aren't content.** "3 tasks" on a wall tells you nothing. "Send the pitch by tonight because the
     board meets Thursday" tells you what to do. Tiles carry the detail.
-36. **Stale data should look stale.** Old devices drop off Wi-Fi. If a tile can't say how old its data is, it
+37. **Stale data should look stale.** Old devices drop off Wi-Fi. If a tile can't say how old its data is, it
     shouldn't be on the wall.
-37. **Old batteries swell.** Keep it on the charger, but watch for a bulging case or a lifting screen, and retire
+38. **Old batteries swell.** Keep it on the charger, but watch for a bulging case or a lifting screen, and retire
     it if you see one.
