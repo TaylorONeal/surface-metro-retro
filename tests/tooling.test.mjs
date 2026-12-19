@@ -72,6 +72,11 @@ test('every stick script loads the shared helpers and START.cmd reaches every mo
   assert.doesNotMatch(cleanall, /board-setup|harden/, 'clean everything must not set up the board');
   const all = run.split("'all' {")[1].split("'cleanall' {")[0];
   assert.ok(all.indexOf('board-setup.ps1') < all.indexOf('CleanAll'), 'set up everything does the board before the cleanup');
+  assert.match(all, /Cancelable/, 'set up everything shows a cancel countdown');
+  assert.match(all, /Restart /, 'set up everything counts down the restart');
+  assert.match(run, /'STEP ' \+ \$script:Step \+ ' OF '/, 'steps are numbered');
+  assert.match(read('stick/tools/common.ps1'), /function Countdown/);
+  assert.match(start, /20 to 40 seconds/, 'START says the permission box is slow to appear');
   for (const f of ['investigate', 'update', 'installer-cleanup', 'clean', 'privacy', 'board-setup', 'harden', 'feed', 'undo'])
     assert.match(read(`stick/tools/${f}.ps1`), /common\.ps1/, f);
 });

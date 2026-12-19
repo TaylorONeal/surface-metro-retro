@@ -32,8 +32,15 @@ if %PICK%==5 set MODE=report
 if %PICK%==6 set MODE=update
 if %PICK%==7 set MODE=feed
 if %PICK%==8 set MODE=undo
+cls
+echo.
+echo   Starting. On this tablet Windows takes 20 to 40 seconds to ask for permission.
+echo   Tap Yes when it does. The work then runs in a new blue window that counts down
+echo   10 seconds (close it to cancel) and numbers every step: STEP 1 OF 6 and so on.
+echo.
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile -ExecutionPolicy Bypass -NoExit -File %~dp0tools\run.ps1 -Mode %MODE%'"
 echo.
-echo   Started in a new window. You can close this one, or pick again.
-timeout /t 4 >nul
+echo   If no permission box showed up, pick again. Otherwise follow the blue window.
+echo   You can close this one.
+timeout /t 8 >nul
 goto menu

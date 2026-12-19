@@ -16,6 +16,13 @@ function Say($text) { Write-Host $text; Add-Content -Path $script:Log -Value $te
 function Head($text) { Say ''; Say ('==== ' + $text + ' ===='); Write-Host '' }
 function FreeC { (Get-WmiObject Win32_LogicalDisk -Filter "DeviceID='C:'").FreeSpace }
 function SizeC { (Get-WmiObject Win32_LogicalDisk -Filter "DeviceID='C:'").Size }
+# A visible countdown on one line, so a pause never looks like a hang.
+function Countdown($secs, $what) {
+  for ($i = $secs; $i -gt 0; $i--) { Write-Host -NoNewline ("`r  " + $what + ' in ' + $i + ' s.   ') -ForegroundColor Yellow; Start-Sleep -Seconds 1 }
+  Write-Host ''
+}
+# The window's title bar, so progress shows even when the text has scrolled away.
+function Title($text) { cmd /c ('title ' + $text.Replace('&', 'and')) }
 function IsAdmin { [bool](whoami /groups | Select-String 'S-1-16-12288') }
 
 # settings.txt next to START.cmd: NAME=value lines, # for notes.

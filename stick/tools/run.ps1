@@ -1,5 +1,7 @@
 # One entry point for START.cmd. Runs elevated (START asks Windows for permission).
 param([string]$Mode = 'report')
+Write-Host ''
+Write-Host '  Loading. The first lines can take a few seconds on this tablet.' -ForegroundColor Yellow
 $here = $PSScriptRoot
 $script:Log = Join-Path (Join-Path (Split-Path -Parent $here) 'reports') ($Mode + '-' + (Get-Date -Format 'yyyy-MM-dd_HHmm') + '.txt')
 . (Join-Path $here 'common.ps1')
@@ -10,10 +12,29 @@ if (-not (IsAdmin)) {
   return
 }
 
-function Part($file) { Write-Host ''; Write-Host ('########## ' + $file + ' ##########') -ForegroundColor Cyan; & (Join-Path $here $file) }
+$script:Step = 0
+$script:Steps = 1
+$script:Began = Get-Date
+function Mins($since) { [int]((Get-Date) - $since).TotalMinutes }
+
+# One numbered step: a banner with what it does and roughly how long, then the elapsed time when it ends.
+function Part($file, $what, $time) {
+  $script:Step++
+  $n = 'STEP ' + $script:Step + ' OF ' + $script:Steps
+  if (-not $what) { $what = $file }
+  Title ($n + ': ' + $what + ' - Surface Metro Retro')
+  Write-Host ''
+  Write-Host ('########## ' + $n + ': ' + $what + ' ##########') -ForegroundColor Cyan
+  if ($time) { Write-Host ('           Usually ' + $time + '. Text keeps appearing while it works.') -ForegroundColor Cyan }
+  Add-Content -Path $script:Log -Value ($n + ': ' + $what + ' (' + $file + ')')
+  $t = Get-Date
+  & (Join-Path $here $file)
+  Say ('Step ' + $script:Step + ' done in ' + (Mins $t) + ' min. ' + (Mins $script:Began) + ' min so far.')
+}
 
 # Your own extra steps: if tools\local.ps1 exists on the stick, it runs at the end of board setup. Nothing ships in it.
-function RunLocal { if (Test-Path (Join-Path $here 'local.ps1')) { Part 'local.ps1' } }
+function HasLocal { Test-Path (Join-Path $here 'local.ps1') }
+function RunLocal { if (HasLocal) { Part 'local.ps1' 'Your own extra steps (local.ps1)' 'under a minute' } }
 
 # Show the board right away. Through the watchdog task, so IE runs as you, not as Administrator.
 function ShowBoard {
@@ -24,42 +45,61 @@ function ShowBoard {
 
 function CleanAll {
   $env:RETRO_ALL = '1'
-  Part 'installer-cleanup.ps1'
-  Part 'privacy.ps1'
-  Part 'clean.ps1'
+  Part 'installer-cleanup.ps1' 'Old Office and Windows update files' '10 to 40 minutes, the slow one'
+  Part 'privacy.ps1' 'Privacy: logs, history, telemetry' '5 to 15 minutes'
+  Part 'clean.ps1' 'Junk and caches' '5 to 20 minutes'
   Say ''
   Say ('CLEANING DONE. Free space now: ' + (GB (FreeC)) + '. Reports are in the stick''s reports folder.')
 }
 
+# The restart, counted down where you can see it. Windows also shows its own notice.
+function Restart($why) {
+  shutdown /r /t 120
+  Title 'Restarting soon - Surface Metro Retro'
+  Write-Host ''
+  Write-Host ('ALL DONE in ' + (Mins $script:Began) + ' min. ' + $why) -ForegroundColor Green
+  Write-Host 'To stop the restart, close this window and type: shutdown /a' -ForegroundColor Green
+  Countdown 120 'Restarting'
+}
+
+function Cancelable($what) {
+  Write-Host $what -ForegroundColor Yellow
+  Write-Host 'Nothing has changed yet. Close this window now to cancel.' -ForegroundColor Yellow
+  Countdown 10 'Starting'
+}
+
 switch ($Mode) {
-  'report' { Part 'investigate.ps1' }
-  'update' { Part 'update.ps1' }
-  'clean'  { Part 'installer-cleanup.ps1'; Part 'clean.ps1'; Part 'privacy.ps1' }
-  'board'  { Part 'board-setup.ps1'; Part 'harden.ps1'; RunLocal; ShowBoard }
+  'report' { Part 'investigate.ps1' 'Where did my space go? (changes nothing)' 'about 5 minutes' }
+  'update' { Part 'update.ps1' 'Windows Update helper' }
+  'clean'  { $script:Steps = 3; Part 'installer-cleanup.ps1' 'Old Office and Windows update files'; Part 'clean.ps1' 'Junk and caches'; Part 'privacy.ps1' 'Privacy: logs, history, telemetry' }
+  'board'  {
+    $script:Steps = 2; if (HasLocal) { $script:Steps = 3 }
+    Part 'board-setup.ps1' 'The wall board' '1 to 3 minutes'
+    Part 'harden.ps1' 'Lockdown and keep-alive' '1 to 3 minutes'
+    RunLocal
+    ShowBoard
+    Title 'Board set up - Surface Metro Retro'
+    Write-Host ('BOARD SET UP in ' + (Mins $script:Began) + ' min. You can close this window.') -ForegroundColor Green
+  }
   'all' {
     # The one to pick: the board first (a few minutes, so it's done even if you stop the cleanup), then every
     # cleanup step with its suggested answer, then one restart. The board is back by itself after it.
-    Write-Host 'SET UP EVERYTHING: the board first, then the cleanup, then one restart.' -ForegroundColor Yellow
-    Write-Host 'Keep the tablet on the charger. 30 to 90 minutes; the last part is slow.' -ForegroundColor Yellow
-    Write-Host 'Close this window in the next 15 seconds to cancel. Nothing has changed yet.' -ForegroundColor Yellow
-    Start-Sleep -Seconds 15
-    Part 'board-setup.ps1'
-    Part 'harden.ps1'
+    $script:Steps = 5; if (HasLocal) { $script:Steps = 6 }
+    Cancelable ('SET UP EVERYTHING in ' + $script:Steps + ' steps: the board first, then the cleanup, then one restart.' + "`n" + 'Keep the tablet on the charger. 30 to 90 minutes in all; step ' + ($script:Steps - 2) + ' is the slow one.')
+    Part 'board-setup.ps1' 'The wall board' '1 to 3 minutes'
+    Part 'harden.ps1' 'Lockdown and keep-alive' '1 to 3 minutes'
     RunLocal
     CleanAll
-    Write-Host 'Restarting in 2 minutes. The board opens by itself after sign-in. To stop the restart: shutdown /a' -ForegroundColor Green
-    shutdown /r /t 120
+    Restart 'The board opens by itself after sign-in.'
   }
-  'feed'   { Part 'feed.ps1' }
-  'undo'   { Part 'undo.ps1' }
+  'feed'   { Part 'feed.ps1' 'Copy the new feed to the board' 'a few seconds' }
+  'undo'   { Part 'undo.ps1' 'Undo the board' 'under a minute' }
   'cleanall' {
     # Cleans only, every question answered with its suggested answer. Never touches the board.
-    Write-Host 'CLEAN EVERYTHING (cleans only; the board is untouched). 30 to 90 minutes, on the charger.' -ForegroundColor Yellow
-    Write-Host 'Close this window in the next 15 seconds to cancel. Nothing has changed yet.' -ForegroundColor Yellow
-    Start-Sleep -Seconds 15
+    $script:Steps = 3
+    Cancelable 'CLEAN EVERYTHING in 3 steps (cleans only; the board is untouched). 30 to 90 minutes, on the charger.'
     CleanAll
-    Write-Host 'Restarting in 2 minutes to finish (page file, locked files). To stop it: shutdown /a' -ForegroundColor Green
-    shutdown /r /t 120
+    Restart 'Restarting finishes the page file and locked files.'
   }
   default { Write-Host ('Unknown mode: ' + $Mode) }
 }
