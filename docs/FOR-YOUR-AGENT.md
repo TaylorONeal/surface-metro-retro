@@ -114,7 +114,7 @@ node scripts/feed-check.mjs feed.json
 ```
 
 - **Local:** `node scripts/feed-check.mjs feed.json --js > feed.js`, then save `feed.js` to the root of their
-  stick. On the tablet they pick option 6 in `START.cmd`. (Or save `feed.json` and the stick converts it.)
+  stick. On the tablet they pick option 7 in `START.cmd`. (Or save `feed.json` and the stick converts it.)
 - **Live:** `RETRO_RELAY=... RETRO_WRITE_TOKEN=... node scripts/push-feed.mjs feed.json`. The write token is a
   secret: keep it in your secret store, never in a file you commit.
 

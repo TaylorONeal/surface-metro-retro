@@ -59,49 +59,35 @@ takes about as long. More on the design rules this board follows: [docs/METRO.md
 3. **Update Windows first, more than once.** On the tablet, run Windows Update, install everything, restart,
    and check again. Repeat until it says nothing is left twice in a row. Updates arrive in rounds, and a tablet
    that sat in a drawer is often several rounds behind. Doing this before the cleanup means the cleanup also
-   sweeps away the update leftovers. (The stick's option 5 opens Windows Update for you.)
-4. **Clean: plug the stick into the tablet, open it in File Explorer, double-tap `START.cmd`, pick 1
-   ("Clean everything").** Tap Yes when Windows asks for permission. Keep the tablet on the charger. It runs
-   for 30 to 90 minutes and restarts.
-5. **Set up the board: `START.cmd` again, pick 2.** When the auto sign-in window opens at the end, untick
-   "Users must enter a user name and password" so the board survives restarts. Restart, and the board opens
-   by itself.
+   sweeps away the update leftovers. (The stick's option 6 opens Windows Update for you.)
+4. **Plug the stick into the tablet, open it in File Explorer, double-tap `START.cmd`, pick 1 ("Set up
+   everything").** Tap Yes when Windows asks for permission. Keep the tablet on the charger.
+5. **When the auto sign-in window opens, untick "Users must enter a user name and password"**, tap OK and type
+   your password twice. That's the only thing a script can't do for you, and without it the board stops at the
+   sign-in screen after every restart.
+
+The board goes up in the first few minutes. The cleanup then runs for 30 to 90 minutes and restarts the tablet
+once, and the board comes back by itself. You never have to run anything else.
 
 ### What each option does, and doesn't
 
 | Option | Does | Doesn't |
 |---|---|---|
-| **1 Clean everything** | Deletes orphaned and superseded Office/Windows installer patches, the Windows Update cache and database, temp files, logs, crash dumps, caches, restore points, unneeded built-in apps. Turns off telemetry and (by your settings) location; forgets old Wi-Fi and VPN entries; shrinks the page file. Then restarts. | Set up or touch the board. Delete your documents or photos. Delete Office unless `settings.txt` says `DELETE_OFFICE=yes`. Clear IE cookies or site data. |
-| **2 Set up the wall board** | Copies the board to the tablet (or points it at your relay), opens it full screen at sign-in, never sleeps on the charger, daily restart, watchdog, night dimming, lockdown (sharing and remote access off), auto sign-in window. | Clean anything. Pin the Start screen tile (see [Start screen tile](docs/START-TILES.md)). |
-| 3 Clean, one step at a time | The same cleaning as 1, but shows each step's size and asks. | Set up the board. |
-| 4 Report | A read-only report of where the space went, saved on the stick. | Change anything. |
-| 5 Windows Update | Opens Windows Update and explains the repeat-until-empty loop. | Install anything by itself. |
-| 6 Copy my feed | Copies `feed.js` or `feed.json` from the stick onto the board. | |
-| 7 Undo the board | Removes the board, its tasks and power settings. | Undo cleaning (deleted files are gone). |
+| **1 Set up everything** | Option 2, then option 3, then one restart. | Delete your documents or photos. Delete Office unless `settings.txt` says `DELETE_OFFICE=yes`. Clear IE cookies or site data. |
+| 2 Set up the wall board | Copies the board to the tablet (or points it at your relay), opens it full screen at sign-in (straight to the desktop, not Start), never sleeps on the charger, daily restart, watchdog, night dimming, lockdown (sharing and remote access off), auto sign-in window if it's not on yet. Shows the board right away. Safe to repeat: it's also the fix for a board that stopped opening. | Clean anything. |
+| 3 Clean everything | Deletes orphaned and superseded Office/Windows installer patches, the Windows Update cache and database, temp files, logs, crash dumps, caches, restore points, unneeded built-in apps. Turns off telemetry and (by your settings) location; forgets old Wi-Fi and VPN entries; shrinks the page file. Then restarts. | Set up or touch the board. Delete your documents or photos. Delete Office unless `settings.txt` says `DELETE_OFFICE=yes`. Clear IE cookies or site data. |
+| 4 Clean, one step at a time | The same cleaning as 3, but shows each step's size and asks. | Set up the board. |
+| 5 Report | A read-only report of where the space went, saved on the stick. | Change anything. |
+| 6 Windows Update | Opens Windows Update and explains the repeat-until-empty loop. | Install anything by itself. |
+| 7 Copy my feed | Copies `feed.js` or `feed.json` from the stick onto the board. | |
+| 8 Undo the board | Removes the board, its tasks and power settings. | Undo cleaning (deleted files are gone). |
 
 Everything it did is written to the stick's `reports` folder. To go back to a normal tablet: `START.cmd`,
-option 7. The full walkthrough, every step explained: [docs/CLEANUP.md](docs/CLEANUP.md).
+option 8. The full walkthrough, every step explained: [docs/CLEANUP.md](docs/CLEANUP.md).
 
 ## Make it clean
 
 The stick does the heavy lifting. These last steps are by hand because Windows 8.1 keeps them for you to do.
-
-### The Start screen tile (optional, needs the relay)
-
-Your board can also live on the Start screen as one live tile, **now**, that rotates through your one thing,
-what's next, what surfaced, what's stuck and your main story. Four things surprise everyone:
-
-- **The full-screen board can't pin.** Open the **touch** Internet Explorer (its Start tile), go to your relay's
-  `/pin/<tile key>/` page, tap the **star**, the **pin** icon, then **Pin to Start**.
-- **It lands in Apps, not on Start.** On Start, swipe up to **Apps**, press and hold the tile, tap **Pin to Start**.
-- **One pinned site per address.** IE won't pin a second page from the same relay, so keep the rotating **now**
-  tile. (Want a second tile? Deploy the Worker again under another name.)
-- **Live text needs two switches.** Press and hold the tile: **Resize** to wide and **Turn live tile on**. It
-  updates every 30 minutes. IE saves the tile's icon when you pin it, so after an icon change, unpin it (from
-  Start and Apps) and pin again. A tile that shows the site's favicon and no text was pinned from a page
-  without tile tags: unpin and pin `/pin/<tile key>/`.
-
-Full steps and fixes: [docs/START-TILES.md](docs/START-TILES.md).
 
 ### Clear out the stock tiles
 
@@ -114,14 +100,15 @@ OneNote app and the preinstalled VPN apps. Removing an app removes its tile.
 turns the Store off; the stick already turns SkyDrive sync off). Windows 8.1 doesn't let a script unpin tiles,
 so take them off yourself. **We suggest unpinning:** Store, SkyDrive, Desktop (it's still in Apps), and any
 other tile you don't use. On Start, swipe down on a tile (or right-click it) to select it, select the rest the
-same way, then tap **Unpin from Start** once. Keep the board tile, Internet Explorer and PC settings.
+same way, then tap **Unpin from Start** once. Keep Internet Explorer and PC settings. The board itself doesn't need a Start tile: it opens full
+screen at sign-in.
 
 ### A checklist for a clean wall
 
 - [ ] Windows Update run until it finds nothing, twice in a row, then a restart.
-- [ ] `START.cmd` 1, restart, then 1 again: the second run finishes what needed a restart (SkyDrive's local
-      copy, files that were in use).
-- [ ] `START.cmd` 4 afterwards, to see the free space and anything still big.
+- [ ] `START.cmd` 1. After its restart, `START.cmd` 3 once more finishes what needed a restart (SkyDrive's
+      local copy, files that were in use).
+- [ ] `START.cmd` 5 afterwards, to see the free space and anything still big.
 - [ ] Stock tiles unpinned, as above. Live tiles you keep but don't need: press and hold, **Turn live tile off**.
 - [ ] Start background dark and plain (Charms, Settings, Personalize), so Start matches the wall.
 - [ ] Sign in with a local account, not a Microsoft account, if you don't need sync (PC settings, Accounts,
@@ -129,7 +116,7 @@ same way, then tap **Unpin from Start** once. Keep the board tile, Internet Expl
 - [ ] Desktop taskbar tidied: right-click anything pinned there, **Unpin this program from taskbar**.
 - [ ] Never clear IE's **Cookies and website data**: that's where the board's pairing lives.
 - [ ] On the charger for good, and look at the case now and then: old batteries swell.
-- [ ] Giving it away later? `START.cmd` 7 removes the board; PC settings, Update and recovery, Recovery,
+- [ ] Giving it away later? `START.cmd` 8 removes the board; PC settings, Update and recovery, Recovery,
       **Remove everything** wipes the tablet.
 
 ## Hand it to your agent
@@ -158,7 +145,7 @@ and ask before reading any source or writing anything about me.
 - **Prep you, not just remind you**: every upcoming event gets what to bring and why it matters.
 - Keep everything private, and ask before it reads anything.
 
-Then your agent either drops `feed.js` on the stick (option 6 copies it onto the tablet) or pushes it to your
+Then your agent either drops `feed.js` on the stick (option 7 copies it onto the tablet) or pushes it to your
 relay on a schedule so the wall updates by itself.
 
 ## How your data gets to the wall
@@ -169,7 +156,7 @@ Short version: **the code is public, your feed never is.** Pick one:
 |---|---|---|
 | Where the board runs | Files on the tablet (`C:\Board\web`), opened from disk | Served by your free Cloudflare Worker |
 | Where your feed lives | `feed.js` on the tablet | Your Worker's KV store, readable only with the device's token |
-| How it updates | Your agent writes `feed.js` to the stick, you pick option 6 | Your agent runs one `PUT` on a schedule |
+| How it updates | Your agent writes `feed.js` to the stick, you pick option 7 | Your agent runs one `PUT` on a schedule |
 | Needs an account | No | Cloudflare (free) |
 | Weather | Direct from Open-Meteo, if the tablet's old TLS can reach it | Proxied through the Worker, always works |
 
@@ -201,8 +188,6 @@ doesn't fit on the first screen becomes a second screen, and the board pans betw
 
 Guest mode (`#guest=1` in the URL, or `guest: true` in config) drops personal tiles when someone's over.
 
-**A Start screen live tile too.** With the relay, Windows 8.1's Start screen can show your feed: see
-[Make it clean](#make-it-clean).
 Write your own tile in about 20 lines: [docs/TILES.md](docs/TILES.md).
 
 ### Honest tiles
@@ -227,8 +212,10 @@ The full list, with the why behind each fix, is in [docs/LESSONS.md](docs/LESSON
 - **PowerShell on Windows RT runs in Constrained Language mode.** No .NET tricks; cmdlets only.
 - **Never clear IE's cookies or site data on a paired board.** "Clear everything" in IE unpairs the wall. The
   cleanup clears history and form data only.
-- **The full-screen board can't pin tiles.** Kiosk IE has no pin button; pin from the touch IE. The pin goes to
-  Apps first, IE allows one pinned site per address, and a page without tile icons pins as its favicon.
+- **Windows 8.1 opens startup programs behind the Start screen.** A board that "didn't open" was usually open,
+  just hidden. Setup now signs in straight to the desktop.
+- **We dropped Start screen live tiles.** Kiosk IE can't pin, IE pins one site per address, icons freeze at pin
+  time, and the result was a column of identical tiles. The full-screen board is the dashboard.
 
 ## For developers
 

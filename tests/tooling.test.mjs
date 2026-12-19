@@ -63,12 +63,15 @@ test('mirror palace rotation parser reads week themes and day rows', () => {
 
 test('every stick script loads the shared helpers and START.cmd reaches every mode', () => {
   const start = read('stick/START.cmd');
-  for (const m of ['cleanall', 'board', 'clean', 'report', 'update', 'feed', 'undo']) {
+  for (const m of ['all', 'cleanall', 'board', 'clean', 'report', 'update', 'feed', 'undo']) {
     assert.match(start, new RegExp(`MODE=${m}`));
     assert.match(read('stick/tools/run.ps1'), new RegExp(`'${m}'`));
   }
-  const cleanall = read('stick/tools/run.ps1').split("'cleanall'")[1].split("'default'")[0].split('default {')[0];
+  const run = read('stick/tools/run.ps1');
+  const cleanall = run.split("'cleanall' {")[1].split('default {')[0];
   assert.doesNotMatch(cleanall, /board-setup|harden/, 'clean everything must not set up the board');
+  const all = run.split("'all' {")[1].split("'cleanall' {")[0];
+  assert.ok(all.indexOf('board-setup.ps1') < all.indexOf('CleanAll'), 'set up everything does the board before the cleanup');
   for (const f of ['investigate', 'update', 'installer-cleanup', 'clean', 'privacy', 'board-setup', 'harden', 'feed', 'undo'])
     assert.match(read(`stick/tools/${f}.ps1`), /common\.ps1/, f);
 });
@@ -88,16 +91,6 @@ test('no cleanup step wipes IE cookies or site storage (that unpairs the board)'
   }
 });
 
-test('relay builds tile XML from the feed, escapes it, and never sends personal sections', async () => {
-  const { tileFace, tileXml } = await import('../relay/worker.js');
-  const feed = { focus: { title: 'Send <it>' }, people: [{ name: 'Ana' }],
-    blockers: [{ title: 'Lease', since: new Date(Date.now() - 9 * 86400000).toISOString() }] };
-  assert.match(tileXml(tileFace(feed, 'focus', 0)), /Send &lt;it&gt;/);
-  assert.deepEqual(tileFace(feed, 'blockers', 0), ['stuck 9 days', 'Lease']);
-  assert.equal(tileFace(feed, 'people', 0), null);
-  assert.match(tileXml(null), /nothing here right now/);
-});
-
 test('check-public: chosen public links are not flagged, the rest of the line still is', async () => {
   const { scanText } = await import('../scripts/check-public.mjs');
   const links = ['https://github.com/Zebulon/board'];
@@ -105,19 +98,12 @@ test('check-public: chosen public links are not flagged, the rest of the line st
   assert.equal(scanText('x', 'see https://github.com/Zebulon/board, by Zebulon', ['zebulon'], links).length, 1);
 });
 
-test('relay pin page carries its own tile icons and live-tile polling; icons are real PNGs', async () => {
-  const worker = (await import('../relay/worker.js')).default;
-  const { createHash } = await import('node:crypto');
-  const key = 'abcdefghijklmnop';
-  const env = { TILE_KEYS: createHash('sha256').update(key).digest('hex'), FEED: { get: async () => null } };
-  const res = await worker.fetch(new Request('https://retro.example.workers.dev/pin/' + key + '/'), env);
-  const body = await res.text();
-  assert.equal(res.status, 200);
-  for (const m of ['msapplication-square150x150logo', 'msapplication-wide310x150logo', 'msapplication-TileImage', 'polling-uri=', 'Apps']) assert.ok(body.includes(m), m);
-  const png = await worker.fetch(new Request('https://retro.example.workers.dev/tile-icon/150.png'), env);
-  const bytes = new Uint8Array(await png.arrayBuffer());
-  assert.equal(png.headers.get('content-type'), 'image/png');
-  assert.deepEqual(Array.from(bytes.slice(1, 4)), [80, 78, 71]);
-  const bad = await worker.fetch(new Request('https://retro.example.workers.dev/pin/wrongwrongwrong/'), env);
-  assert.equal(bad.status, 404);
+
+test('board setup survives the things that broke a real wall: hidden startup, slow Wi-Fi, % in the address', () => {
+  const t = read('stick/tools/board-setup.ps1');
+  assert.match(t, /OpenAtLogon \/t REG_DWORD \/d 0/, 'sign in to the desktop, not Start');
+  assert.match(t, /IPv4Connectivity -eq ''Internet''/, 'hosted board waits for the internet');
+  assert.match(t, /\$open\.Replace\('%', '%%'\)/, '% doubled in the .cmd launcher');
+  assert.match(t, /'device=' \+ \$token/, 'the device token rides in every launch');
+  assert.doesNotMatch(read('relay/worker.js'), /\/pin\/|TILE_KEYS/, 'Start screen tiles are gone');
 });

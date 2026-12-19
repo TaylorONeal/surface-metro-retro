@@ -1,5 +1,5 @@
 # Copies your feed from the stick to the board. Your agent saves feed.js (or feed.json) at the root of the stick;
-# this puts it where the local board reads it. Run it whenever your agent writes a new one (START.cmd, option 6).
+# this puts it where the local board reads it. Run it whenever your agent writes a new one (START.cmd, option 7).
 if (-not $Settings) { . "$PSScriptRoot\common.ps1" }
 $Web = 'C:\Board\web'
 Head 'Your feed'

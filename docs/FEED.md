@@ -48,7 +48,7 @@ The sample in [web/feed.example.js](../web/feed.example.js) is a complete, inven
 ## Where the feed comes from
 
 1. **`feed.js` next to `index.html`** (local mode): `window.RETRO_FEED = { ... };`. The stick copies `feed.js`
-   or converts `feed.json` from the stick's root (`START.cmd`, option 6).
+   or converts `feed.json` from the stick's root (`START.cmd`, option 7).
 2. **`config.feed.url`** (relay mode): fetched every `refreshMinutes` (default 10), with the device token as a
    bearer header when `private` is true. The URL fragment `#device=TOKEN&relay=1` sets this up.
 

@@ -24,7 +24,7 @@ Start-Service wuauserv
 wuauclt /detectnow
 Start-Process control.exe -ArgumentList '/name Microsoft.WindowsUpdate'
 Say ''
-Say '  Stuck at 0% or failing with an error code? Run option 3 (clean up): its "Windows Update download cache"'
+Say '  Stuck at 0% or failing with an error code? Run option 4 (clean, one step at a time): its "Windows Update download cache"'
 Say '  and "Windows Update database" steps reset Windows Update. Restart, then try again.'
 Write-Host ''
 Write-Host 'When Windows Update has nothing left, come back to START.cmd and pick 1.' -ForegroundColor Green
