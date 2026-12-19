@@ -112,3 +112,30 @@ test('board setup survives the things that broke a real wall: hidden startup, sl
   assert.match(t, /'device=' \+ \$token/, 'the device token rides in every launch');
   assert.doesNotMatch(read('relay/worker.js'), /\/pin\/|TILE_KEYS/, 'Start screen tiles are gone');
 });
+
+test('relay serves board files from the repo with real file types and falls back to the examples', async () => {
+  const worker = (await import('../relay/worker.js')).default;
+  const seen = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u) => {
+    seen.push(String(u));
+    if (String(u).endsWith('/config.js') || String(u).endsWith('/settings.js')) return new Response('nope', { status: 404 });
+    return new Response('x', { status: 200, headers: { 'content-type': 'text/plain', 'content-security-policy': "default-src 'none'; sandbox", 'set-cookie': 'a=b' } });
+  };
+  try {
+    const env = {};
+    const page = await worker.fetch(new Request('https://retro.example.workers.dev/'), env);
+    assert.equal(page.headers.get('content-type'), 'text/html; charset=utf-8');
+    assert.equal(page.headers.get('content-security-policy'), null);
+    assert.equal(page.headers.get('set-cookie'), null);
+    assert.ok(seen[0].startsWith('https://raw.githubusercontent.com/') && seen[0].endsWith('/web/index.html'));
+    const cfg = await worker.fetch(new Request('https://retro.example.workers.dev/config.js'), env);
+    assert.equal(cfg.status, 200);
+    assert.ok(seen.some((u) => u.endsWith('/config.example.js')));
+    assert.equal((await worker.fetch(new Request('https://retro.example.workers.dev/settings.js'), env)).status, 200);
+    assert.equal((await worker.fetch(new Request('https://retro.example.workers.dev/package.json.bak'), env)).status, 404);
+    const css = await worker.fetch(new Request('https://retro.example.workers.dev/metro.css'), { BOARD_ORIGIN: 'https://mine.example/board/' });
+    assert.equal(css.headers.get('content-type'), 'text/css; charset=utf-8');
+    assert.equal(seen[seen.length - 1], 'https://mine.example/board/metro.css');
+  } finally { globalThis.fetch = realFetch; }
+});

@@ -15,7 +15,7 @@ device), skip all of this.
 
 | Path | What happens |
 |---|---|
-| `GET /`, `/metro.css`, `/js/...` | Fetched from `BOARD_ORIGIN` (default: this repo's public GitHub Pages copy, which holds code only). |
+| `GET /`, `/metro.css`, `/js/...` | Fetched from `BOARD_ORIGIN` (default: this public repo's `web/` folder, code and an invented sample feed only). The Worker sets the file types, so no GitHub Pages is needed. |
 | `GET /weather?...` | Passed to `api.open-meteo.com` (free, no key). |
 | `GET /feed` | Your feed, only with a paired device's token (`Authorization: Bearer ...`). |
 | `PUT /feed` | Replaces your feed, only with your write token. Max 256 KB, must be JSON. |
@@ -39,7 +39,7 @@ transit, as any CDN would. Delete the Worker and the KV namespace to remove it c
 6. Worker **Settings → Variables and Secrets**:
    - `DEVICE_TOKENS` (secret): the device token's hash. More devices later: comma-separated hashes.
    - `WRITE_TOKEN_HASH` (secret): the write token's hash.
-   - `BOARD_ORIGIN` (plain text, optional): your fork's GitHub Pages address if you changed the board's code.
+   - `BOARD_ORIGIN` (plain text, optional): where your own copy of the board's files lives if you changed the code, e.g. `https://raw.githubusercontent.com/<you>/<fork>/main/web` or any static host.
 7. In the stick's `settings.txt` set:
    ```
    BOARD_URL=https://retro.<your-subdomain>.workers.dev/

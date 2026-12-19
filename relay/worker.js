@@ -2,7 +2,7 @@
 //
 //   1. Serves the board page. Windows RT 8.1's Internet Explorer 11 can't agree a TLS cipher with many modern
 //      hosts (it lacks ECDHE-RSA with AES-GCM), but it does connect to Cloudflare. GET / and the board's files
-//      are fetched from BOARD_ORIGIN (by default the public GitHub Pages copy of this repo: code only, no data).
+//      are fetched from BOARD_ORIGIN (by default this public repo's web/ folder: code only, no data).
 //   2. Proxies the weather: GET /weather?... goes to api.open-meteo.com, same reason.
 //   3. Holds your feed privately: your agent PUTs feed JSON to /feed with WRITE_TOKEN; the board GETs it with
 //      the device token. The feed lives in Workers KV, never in any repo.
@@ -11,7 +11,12 @@
 // hashes of device tokens), WRITE_TOKEN_HASH (SHA-256 hex of your write token). Variable: BOARD_ORIGIN.
 // It stores only the latest feed, logs nothing itself, and forwards no cookies.
 
-const DEFAULT_ORIGIN = 'https://tayloroneal.github.io/surface-metro-retro';
+// The board's files straight from this public repo (code and an invented sample feed only). No GitHub Pages
+// needed: the Worker sets the file types itself, because raw.githubusercontent.com serves everything as text.
+const DEFAULT_ORIGIN = 'https://raw.githubusercontent.com/TaylorONeal/surface-metro-retro/main/web';
+const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8', json: 'application/json; charset=utf-8', png: 'image/png', svg: 'image/svg+xml', ico: 'image/x-icon', txt: 'text/plain; charset=utf-8' };
+// The repo holds examples; a built copy has the real names. Fall back so both kinds of origin work.
+const FALLBACK = { '/config.js': '/config.example.js', '/feed.js': '/feed.example.js' };
 const MAX_FEED_BYTES = 256 * 1024;
 
 async function sha256hex(text) {
@@ -74,10 +79,15 @@ export default {
     const origin = (env.BOARD_ORIGIN || DEFAULT_ORIGIN).replace(/\/$/, '');
     const path = url.pathname === '/' ? '/index.html' : url.pathname;
     if (path.includes('..')) return new Response(null, { status: 400 });
-    const r = await fetch(origin + path, { headers: { 'user-agent': 'surface-metro-retro-relay' } });
-    const out = new Headers(r.headers);
-    out.delete('set-cookie');
-    out.set('cache-control', 'public, max-age=300');
-    return new Response(r.body, { status: r.status, headers: out });
+    const ext = (path.match(/\.([a-z0-9]+)$/i) || [])[1];
+    if (!ext || !TYPES[ext.toLowerCase()]) return new Response('Not found', { status: 404 });
+    const get = (p) => fetch(origin + p, { headers: { 'user-agent': 'surface-metro-retro-relay' } });
+    let r = await get(path);
+    if (r.status === 404 && FALLBACK[path]) r = await get(FALLBACK[path]);
+    // settings.js only exists on a stick install; an empty script keeps IE quiet.
+    if (r.status === 404 && path === '/settings.js') return new Response('', { headers: { 'content-type': TYPES.js, 'cache-control': 'public, max-age=300' } });
+    // Fresh headers: upstream's (cookies, text/plain, sandboxing CSP) never reach the device.
+    const out = new Headers({ 'content-type': TYPES[ext.toLowerCase()], 'cache-control': 'public, max-age=300' });
+    return new Response(r.ok ? r.body : 'Not found', { status: r.ok ? 200 : r.status, headers: out });
   },
 };

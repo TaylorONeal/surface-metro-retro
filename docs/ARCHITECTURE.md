@@ -27,7 +27,7 @@ and logs to `reports/` on the stick. The build copies `web/` into `stick/board/`
 
 ## The relay (`relay/worker.js`)
 
-One Cloudflare Worker: serves the board from `BOARD_ORIGIN` (the public GitHub Pages copy by default), proxies
+One Cloudflare Worker: serves the board from `BOARD_ORIGIN` (this repo's `web/` folder on GitHub by default, with file types set by the Worker; no GitHub Pages), proxies
 Open-Meteo at `/weather`, and stores one feed in KV behind two token checks (device tokens to read, a write token
 to update). Tokens are stored only as SHA-256 hashes.
 
