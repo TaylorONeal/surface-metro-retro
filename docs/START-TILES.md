@@ -45,6 +45,9 @@ all, so use the touch browser:
 
 Topic pages have a **← back to now** link, so you never need to close or reopen IE.
 
+IE saves the tile's icon at pin time, so after an icon change, unpin the tile from Start and Apps and pin it
+again.
+
 Tiles poll every 30 minutes. The first update can take a few minutes; until then the tile shows its icon and
 name.
 
@@ -63,4 +66,5 @@ name.
 Removing an app removes its tile, so the stick's cleanup (`REMOVE_APPS=yes`) takes Camera, Photos, Mail, the
 Bing apps and the rest off Start. The Store and SkyDrive are part of Windows and stay (`BLOCK_STORE=yes` turns
 the Store off). Windows 8.1 doesn't let a script unpin tiles, so for those: on Start, swipe down on each tile
-(or right-click) to select several, then **Unpin from Start**.
+(or right-click) to select several, then **Unpin from Start**. We suggest unpinning Store, SkyDrive and Desktop
+(it stays in Apps) too. The README's [Make it clean](../README.md#make-it-clean) has the full checklist.

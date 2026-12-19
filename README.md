@@ -82,6 +82,56 @@ takes about as long. More on the design rules this board follows: [docs/METRO.md
 Everything it did is written to the stick's `reports` folder. To go back to a normal tablet: `START.cmd`,
 option 7. The full walkthrough, every step explained: [docs/CLEANUP.md](docs/CLEANUP.md).
 
+## Make it clean
+
+The stick does the heavy lifting. These last steps are by hand because Windows 8.1 keeps them for you to do.
+
+### The Start screen tile (optional, needs the relay)
+
+Your board can also live on the Start screen as one live tile, **now**, that rotates through your one thing,
+what's next, what surfaced, what's stuck and your main story. Four things surprise everyone:
+
+- **The full-screen board can't pin.** Open the **touch** Internet Explorer (its Start tile), go to your relay's
+  `/pin/<tile key>/` page, tap the **star**, the **pin** icon, then **Pin to Start**.
+- **It lands in Apps, not on Start.** On Start, swipe up to **Apps**, press and hold the tile, tap **Pin to Start**.
+- **One pinned site per address.** IE won't pin a second page from the same relay, so keep the rotating **now**
+  tile. (Want a second tile? Deploy the Worker again under another name.)
+- **Live text needs two switches.** Press and hold the tile: **Resize** to wide and **Turn live tile on**. It
+  updates every 30 minutes. IE saves the tile's icon when you pin it, so after an icon change, unpin it (from
+  Start and Apps) and pin again. A tile that shows the site's favicon and no text was pinned from a page
+  without tile tags: unpin and pin `/pin/<tile key>/`.
+
+Full steps and fixes: [docs/START-TILES.md](docs/START-TILES.md).
+
+### Clear out the stock tiles
+
+A wall board doesn't need the Store nagging from the corner. **What the stick removes for you** (`REMOVE_APPS=yes`,
+the default): Mail, Calendar, People, the Bing apps (News, Sports, Finance, Travel, Food, Health, Weather), Xbox
+games, Music, Video, Skype, Reader, Help+Tips, Camera, Photos, Alarms, Scan, Sound Recorder, Reading List, the
+OneNote app and the preinstalled VPN apps. Removing an app removes its tile.
+
+**What stays, and why:** the Store and SkyDrive are part of Windows and can't be uninstalled (`BLOCK_STORE=yes`
+turns the Store off; the stick already turns SkyDrive sync off). Windows 8.1 doesn't let a script unpin tiles,
+so take them off yourself. **We suggest unpinning:** Store, SkyDrive, Desktop (it's still in Apps), and any
+other tile you don't use. On Start, swipe down on a tile (or right-click it) to select it, select the rest the
+same way, then tap **Unpin from Start** once. Keep the board tile, Internet Explorer and PC settings.
+
+### A checklist for a clean wall
+
+- [ ] Windows Update run until it finds nothing, twice in a row, then a restart.
+- [ ] `START.cmd` 1, restart, then 1 again: the second run finishes what needed a restart (SkyDrive's local
+      copy, files that were in use).
+- [ ] `START.cmd` 4 afterwards, to see the free space and anything still big.
+- [ ] Stock tiles unpinned, as above. Live tiles you keep but don't need: press and hold, **Turn live tile off**.
+- [ ] Start background dark and plain (Charms, Settings, Personalize), so Start matches the wall.
+- [ ] Sign in with a local account, not a Microsoft account, if you don't need sync (PC settings, Accounts,
+      Disconnect). Less syncing, fewer prompts.
+- [ ] Desktop taskbar tidied: right-click anything pinned there, **Unpin this program from taskbar**.
+- [ ] Never clear IE's **Cookies and website data**: that's where the board's pairing lives.
+- [ ] On the charger for good, and look at the case now and then: old batteries swell.
+- [ ] Giving it away later? `START.cmd` 7 removes the board; PC settings, Update and recovery, Recovery,
+      **Remove everything** wipes the tablet.
+
 ## Hand it to your agent
 
 The sample board is a demo. The real one runs on a **feed**: one JSON file that your AI agent writes from the
@@ -151,10 +201,8 @@ doesn't fit on the first screen becomes a second screen, and the board pans betw
 
 Guest mode (`#guest=1` in the URL, or `guest: true` in config) drops personal tiles when someone's over.
 
-**A Start screen live tile too.** With the relay, Windows 8.1's own Start screen can show your feed. Pin **now**:
-it rotates through your one thing, what's next, what surfaced, what's stuck and your main story. IE keeps one
-pinned site per address, so it's one tile per relay. Pin it by hand from the touch Internet Explorer (it lands in
-Apps first), not the full-screen board: [docs/START-TILES.md](docs/START-TILES.md).
+**A Start screen live tile too.** With the relay, Windows 8.1's Start screen can show your feed: see
+[Make it clean](#make-it-clean).
 Write your own tile in about 20 lines: [docs/TILES.md](docs/TILES.md).
 
 ### Honest tiles
