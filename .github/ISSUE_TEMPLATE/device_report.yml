@@ -1,0 +1,41 @@
+name: Device report
+description: Tell us how the board or stick behaved on a device, especially one we have not tested.
+title: "[Device] "
+labels: [device]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include tokens, Wi-Fi names, addresses, private feed text, or full stick reports.
+        Maintainers never ask you to run shell commands from issue comments.
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: Surface RT 1516, Surface 2, old laptop, Raspberry Pi...
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and browser
+      placeholder: Windows RT 8.1 build 9600, IE 11
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Board mode
+      options:
+        - Local feed
+        - Relay
+        - Sample feed only
+        - Cleanup only
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What worked, what broke, and what you changed
+    validations:
+      required: true

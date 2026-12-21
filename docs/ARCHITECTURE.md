@@ -1,5 +1,20 @@
 # How it fits together
 
+![Local and relay data paths](assets/data-paths.svg)
+
+```mermaid
+flowchart LR
+  sources["Your sources<br/>calendar, notes, tasks"] --> agent["Your agent or editor"]
+  agent --> feed["feed.json<br/>private"]
+  feed --> local["Local mode<br/>feed.js on tablet"]
+  feed --> relay["Optional relay<br/>your Cloudflare Worker + KV"]
+  local --> board["IE 11 or modern browser<br/>live-tile board"]
+  relay --> board
+  weather["Open-Meteo"] --> board
+  weather --> relay
+```
+
+
 ```
  your sources ──> your agent ──> feed.json ──┬──> feed.js on the stick ──> C:\Board\web (local mode)
  (calendar, notes,  (reads with             │

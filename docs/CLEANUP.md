@@ -6,6 +6,8 @@ files for good.
 
 ## Before you start
 
+![Before cleanup safety checklist](assets/safety-checklist.svg)
+
 - **Charger in.** A full run takes 30 to 90 minutes on a Surface RT. The tablet must not sleep or die halfway.
 - **Back up** anything on the tablet you care about. The cleanup leaves Documents, Pictures, Music and Videos
   alone, but deletes the local SkyDrive/OneDrive copy (after sync is off) and, if you say so, Office.

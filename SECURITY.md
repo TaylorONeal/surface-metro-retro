@@ -33,3 +33,10 @@ A stick with `DEVICE_TOKEN` filled in is a key to your feed: keep it private, or
 
 If you find a way this project could leak someone's data, please open a GitHub security advisory on this
 repository (Security tab, "Report a vulnerability") rather than a public issue.
+
+## Release and supply-chain notes
+
+Release zips should be built by the Release workflow from a checked commit, with the SHA-256 checksum asset
+published beside the zip. Users should download only from this repository's Releases page and verify the
+checksum when in doubt. Maintainers must never attach a stick built from a private overlay, a real feed, a
+filled `settings.txt`, reports, or tokens.

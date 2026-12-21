@@ -1,5 +1,9 @@
 # Surface Metro Retro
 
+[![CI](https://github.com/TaylorONeal/surface-metro-retro/actions/workflows/ci.yml/badge.svg)](https://github.com/TaylorONeal/surface-metro-retro/actions/workflows/ci.yml)
+[![Secret scan](https://github.com/TaylorONeal/surface-metro-retro/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/TaylorONeal/surface-metro-retro/actions/workflows/secret-scan.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Your old Surface RT was never bad hardware. It was a Metro device that outlived its moment. This puts it back
 on the wall as a live-tile mission control, with tiles that surface your next move instead of just your next
 meeting.**
@@ -23,6 +27,15 @@ It comes in two halves:
 
 It runs in Internet Explorer 11 on Windows RT 8.1 because that's what the tablet has, and in any browser
 newer than that. No app store, no jailbreak, no Linux.
+
+![How it works: prepare, USB stick, tablet, wall](docs/assets/how-it-works.svg)
+
+> **Before you run cleanup:** back up anything you want to keep, plug in the charger, and read
+> [DISCLAIMER.md](DISCLAIMER.md). Cleanup permanently deletes files. If the battery is swollen or the screen is
+> lifting, stop, unplug, and do not use the tablet.
+
+**New here?** Start with [Compatibility](docs/COMPATIBILITY.md), [FAQ](docs/FAQ.md),
+[Troubleshooting](docs/TROUBLESHOOTING.md), and the [documentation map](docs/README.md).
 
 ## A love letter to Metro
 
@@ -48,6 +61,8 @@ takes about as long. More on the design rules this board follows: [docs/METRO.md
 | A live wall that updates on a schedule | [The relay](relay/README.md), a free Cloudflare Worker | 10 min |
 | The board on any other screen (old laptop, TV, Raspberry Pi) | `npm run serve` and open it full screen, or host `dist/web` anywhere | 5 min |
 | Just the cleanup | [docs/CLEANUP.md](docs/CLEANUP.md) | |
+| Check my device first | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | 2 min |
+| Fix a problem | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Start here |
 
 ## Quick start
 
@@ -152,6 +167,8 @@ relay on a schedule so the wall updates by itself.
 
 Short version: **the code is public, your feed never is.** Pick one:
 
+![Local and relay data paths](docs/assets/data-paths.svg)
+
 | | Local (default) | Relay (live) |
 |---|---|---|
 | Where the board runs | Files on the tablet (`C:\Board\web`), opened from disk | Served by your free Cloudflare Worker |
@@ -238,9 +255,33 @@ emails, keys, tokens, phone numbers, street addresses, real feed files and stick
 denylist of your own names and domains that lives in a gitignored file or a CI secret, never in the repo. If
 you fork this for yourself, keep your feed and your settings out of the fork. Details: [SECURITY.md](SECURITY.md).
 
+## Documentation
+
+- [Documentation map](docs/README.md)
+- [Compatibility](docs/COMPATIBILITY.md)
+- [FAQ](docs/FAQ.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Cleanup step by step](docs/CLEANUP.md)
+- [Feed format](docs/FEED.md)
+- [Relay setup](relay/README.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Sources and citations](docs/SOURCES.md)
+- [Changelog](CHANGELOG.md)
+- [Support](SUPPORT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security and privacy](SECURITY.md)
+
+Suggested GitHub topics for maintainers: `surface-rt`, `windows-rt`, `metro-design`, `live-tiles`,
+`wall-display`, `dashboard`, `retro-computing`, `ie11`, `powershell`, `cloudflare-workers`, `open-meteo`.
+
 ## License and the fine print
 
-MIT, see [LICENSE](LICENSE). Not affiliated with Microsoft. The cleanup permanently deletes files and changes
-system settings on an operating system that no longer gets security updates. Read
-[DISCLAIMER.md](DISCLAIMER.md) before you run it. Weather data by [Open-Meteo.com](https://open-meteo.com/)
-(CC BY 4.0).
+MIT, see [LICENSE](LICENSE). Not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Surface,
+Windows, Windows RT, Internet Explorer, Office, SkyDrive, OneDrive, Windows Phone, Zune, Xbox and Segoe are
+trademarks of the Microsoft group of companies. This project contains no Microsoft code, fonts, icons or
+images. The cleanup permanently deletes files and changes system settings on an operating system that no
+longer gets security updates. Read [DISCLAIMER.md](DISCLAIMER.md) before you run it.
+
+Weather data by [Open-Meteo.com](https://open-meteo.com/) under CC BY 4.0. Open-Meteo's free API is for
+non-commercial use; commercial use needs their paid terms. Cloudflare relay use is under Cloudflare terms.
+External claims and terms are cited in [docs/SOURCES.md](docs/SOURCES.md).

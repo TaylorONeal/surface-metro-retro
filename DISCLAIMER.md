@@ -22,7 +22,8 @@ happens because you ran it.
 
 ## Unsupported operating system
 
-Windows RT 8.1 reached the end of extended support on January 10, 2023. It gets no security updates. The kit
+Windows RT 8.1 is out of support and gets no security updates. Microsoft's lifecycle page is the source for
+support dates: https://learn.microsoft.com/en-us/lifecycle/products/windows-rt?view=lifecycle The kit
 reduces what the device exposes (sharing off, remote access off, public network profile), but an unpatched
 device should not hold passwords, banking, work data or anything you'd mind losing. Treat it as a picture frame
 that happens to run JavaScript.
@@ -62,3 +63,15 @@ either party. Cloudflare is a trademark of Cloudflare, Inc. Any other names belo
 - **Mirror Palace and Personal Signature** (optional tiles) are separate MIT-licensed projects.
 
 The sample feed is fiction. Every person, place and event in it is invented.
+
+## More legal clarity
+
+- The MIT license covers this project's code and docs. It does not grant rights in Microsoft trademarks,
+  Windows, Office, fonts, icons, recovery images, or any third-party service.
+- Names such as Surface RT and Windows RT are used only to identify compatible hardware and software. That
+  descriptive use does not imply endorsement.
+- Screenshots and diagrams in this repo use invented sample data and original flat shapes. They are not
+  Microsoft product photography, icons, fonts, or interface assets.
+- If you redistribute a modified stick or board, keep the MIT notice, keep weather attribution, remove every
+  real feed and token, and make your own safety and trademark review.
+- This document is plain-language project guidance, not legal advice.

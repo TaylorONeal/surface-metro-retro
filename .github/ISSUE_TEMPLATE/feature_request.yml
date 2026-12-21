@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a tile, device path, cleanup finding, or documentation improvement.
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What should a wall board user be able to see or do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Keep cognitive load low. Detail beats counts. Sample data must be invented.
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and privacy notes
+      description: Does it delete files, change settings, read personal sources, or need a third-party service?

@@ -23,3 +23,23 @@ npm run check   # ES5 parse, personal-data scan, tests
 - Anything that deletes files shows its size first, asks (unless the person chose "Clean everything"), and logs.
 - Sample data is fiction. Never add a real person, place, address or account.
 - Keep the voice plain and friendly. Lowercase tile labels, sentence-case everything else.
+
+## Documentation standards
+
+- Write for a general user first: what happens, what it deletes, what can be undone, and what to do if unsure.
+- Cite primary sources for external facts, support dates, service terms and limits. See
+  [docs/SOURCES.md](docs/SOURCES.md).
+- Diagrams and screenshots must use invented sample data only. No Microsoft logos, icons, fonts, product photos,
+  or copied interface assets.
+- Keep the board glanceable. Progressive disclosure beats long scrolls and floating chrome.
+- Update [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
+
+## Release checklist for maintainers
+
+1. Confirm `npm run check` passes and the stick zip contains only sample data.
+2. Update [CHANGELOG.md](CHANGELOG.md).
+3. Run the Release workflow with a version such as `v1.0.0`. It builds `surface-metro-retro-stick.zip`,
+   writes a SHA-256 checksum, and publishes the GitHub release.
+4. Set repository topics: `surface-rt`, `windows-rt`, `metro-design`, `live-tiles`, `wall-display`,
+   `dashboard`, `retro-computing`, `ie11`, `powershell`, `cloudflare-workers`, `open-meteo`.
+5. Verify the release asset downloads and the README quick start matches it.
