@@ -20,7 +20,7 @@ jobs:
           cache: npm
       - run: npm ci && npm run stick
       - run: cd dist/stick && zip -r ../../surface-metro-retro-stick.zip .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: surface-metro-retro-stick
           path: surface-metro-retro-stick.zip
