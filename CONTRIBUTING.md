@@ -18,6 +18,9 @@ npm run hooks   # once: the checks run before every commit
 npm run check   # ES5 parse, personal-data scan, tests
 ```
 
+The tests need Node 22.22.2 or newer in the 22 line, 24.15 or newer in the 24 line, or 26 and up. Running the relay
+only needs Node 20 or newer.
+
 - Browser code stays ES5 (it runs in IE 11). CSS stays IE 11-safe.
 - PowerShell stays Constrained Language-safe: cmdlets, operators, string methods; no `Add-Type`.
 - Anything that deletes files shows its size first, asks (unless the person chose "Clean everything"), and logs.
