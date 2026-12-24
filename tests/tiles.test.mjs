@@ -32,6 +32,14 @@ test('people sorts by drift and skips anyone not yet due', () => {
   assert.match(faces[0], /Overdue/);
 });
 
+test('people shows days_since only as a number', () => {
+  const { el } = one('people', { people: [{ name: 'Odd', days_since: '45<img src=x onerror=alert(1)>', cadence_days: 7 }, { name: 'Text', days_since: '40', cadence_days: '10' }] });
+  assert.equal(el.querySelector('img'), null);
+  const faces = [...el.querySelectorAll('.mt-face')].map(text);
+  assert.equal(faces.length, 1);
+  assert.match(faces[0], /^40 days Text/);
+});
+
 test('patterns count hits over the last 14 days', () => {
   const { el } = one('patterns', { patterns: [{ name: 'walk', days: [1, 1, 0, 1] }] }, {}, 'medium');
   assert.match(text(el), /walk 3\/4/);

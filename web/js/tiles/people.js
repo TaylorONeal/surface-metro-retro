@@ -14,12 +14,15 @@ Retro.tile('people', {
       for (var i = 0; i < sorted.length && i < 5; i++) {
         var p = sorted[i];
         if (drift(p) < 1) break;
-        faces.push('<div class="mt-name">' + p.days_since + ' days</div><div class="mt-title">' + esc(p.name) + '</div>' +
+        faces.push('<div class="mt-name">' + esc(String(days(p))) + ' days</div><div class="mt-title">' + esc(p.name) + '</div>' +
           (p.context ? '<div class="mt-detail">' + esc(p.context) + '</div>' : ''));
       }
       ctx.faces(faces);
     });
   }
 });
-function drift(p) { return (p.days_since || 0) / Math.max(1, p.cadence_days || 30); }
+// Feed values are coerced to whole numbers before any math or markup: a string in days_since never reaches the page.
+function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+function days(p) { return Math.max(0, Math.round(num(p.days_since))); }
+function drift(p) { return days(p) / Math.max(1, num(p.cadence_days) || 30); }
 })();

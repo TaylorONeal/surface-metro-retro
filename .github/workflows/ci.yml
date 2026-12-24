@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the personal-data check reads the messages of the commits in this push or PR
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,6 +29,7 @@ jobs:
         env:
           # Repository secret: one term per line (names, domains, relay subdomains). Never printed.
           RETRO_DENYLIST: ${{ secrets.RETRO_DENYLIST }}
+          RETRO_COMMIT_RANGE: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('{0}..{1}', github.event.before, github.sha) }}
       - name: Tests
         run: npm test
       - name: Build board and stick

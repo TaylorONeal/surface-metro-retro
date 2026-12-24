@@ -251,7 +251,8 @@ How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Contributing
 ## Keeping it public-safe
 
 This repo holds code and fiction only. `scripts/check-public.mjs` runs in CI and as a pre-commit hook: it blocks
-emails, keys, tokens, phone numbers, street addresses, real feed files and stick reports, plus a private
+emails, keys, tokens, phone numbers, street addresses, real feed files, stick reports, photos with a GPS position
+and the same patterns in commit messages being pushed, plus a private
 denylist of your own names and domains that lives in a gitignored file or a CI secret, never in the repo. If
 you fork this for yourself, keep your feed and your settings out of the fork. Details: [SECURITY.md](SECURITY.md).
 

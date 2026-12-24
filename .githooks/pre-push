@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a push whose commit messages carry personal data or agent session links. Enable with: npm run hooks
+node scripts/check-public.mjs --messages

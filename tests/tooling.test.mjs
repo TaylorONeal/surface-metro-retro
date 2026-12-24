@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { scanText, scanFiles, loadDenylist } from '../scripts/check-public.mjs';
+import { scanText, scanFiles, loadDenylist, imageHasGps, scanImages, commitMessages, scanMessages } from '../scripts/check-public.mjs';
 import { checkFeed, toFeedJs } from '../scripts/feed-check.mjs';
 import { build } from '../scripts/build.mjs';
 import { parseRotation } from '../scripts/mirror-palace.mjs';
@@ -138,4 +138,36 @@ test('relay serves board files from the repo with real file types and falls back
     assert.equal(css.headers.get('content-type'), 'text/css; charset=utf-8');
     assert.equal(seen[seen.length - 1], 'https://mine.example/board/metro.css');
   } finally { globalThis.fetch = realFetch; }
+});
+
+// A tiny little-endian TIFF block: IFD0 with one entry (GPSInfo 0x8825), then a GPS IFD with the given tags.
+function exifBlock(gpsTags) {
+  const b = Buffer.alloc(8 + 2 + 12 + 4 + 2 + gpsTags.length * 12 + 4);
+  b.write('II', 0, 'latin1'); b.writeUInt16LE(42, 2); b.writeUInt32LE(8, 4);
+  b.writeUInt16LE(1, 8); b.writeUInt16LE(0x8825, 10); b.writeUInt16LE(4, 12); b.writeUInt32LE(1, 14); b.writeUInt32LE(26, 18);
+  b.writeUInt16LE(gpsTags.length, 26);
+  gpsTags.forEach((t, i) => { b.writeUInt16LE(t, 28 + i * 12); b.writeUInt16LE(5, 30 + i * 12); b.writeUInt32LE(1, 32 + i * 12); });
+  return b;
+}
+const jpeg = (tiff) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe1, 0, 0]), Buffer.from('Exif\0\0', 'latin1'), tiff, Buffer.from([0xff, 0xd9])]);
+
+test('check-public: photos with an EXIF GPS position are refused, others pass', () => {
+  assert.equal(imageHasGps(jpeg(exifBlock([0, 1, 2, 3, 4]))), true);
+  assert.equal(imageHasGps(jpeg(exifBlock([0]))), false);
+  assert.equal(imageHasGps(Buffer.from([0xff, 0xd8, 0xff, 0xd9])), false);
+  assert.equal(imageHasGps(Buffer.concat([Buffer.from('\x89PNG....eXIf', 'latin1'), exifBlock([2, 4])])), true);
+  const hits = scanImages(['a.jpg', 'b.png', 'notes.md'], (f) => (f === 'a.jpg' ? jpeg(exifBlock([2])) : Buffer.from('plain')));
+  assert.deepEqual(hits.map((h) => h.path), ['a.jpg']);
+});
+
+test('check-public: commit messages in the pushed range are scanned for the same patterns and session links', () => {
+  const link = 'https://claude.ai/code/' + 'session_' + 'abc123XYZ';
+  const git = () => `aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111\x00fix: tidy\n\nCo-Authored-By: Bot <noreply@anthropic.com>\n\x1e\nbbbb2222bbbb2222bbbb2222bbbb2222bbbb2222\x00more\n\n${link}\nping someone@mailhost.invalid\n\x1e\n`; // check-public: ignore-line
+  const msgs = commitMessages('main..HEAD', git);
+  assert.equal(msgs.length, 2);
+  const hits = scanMessages(msgs, [], []);
+  assert.deepEqual(hits.map((h) => h.what).sort(), ['agent session or chat link', 'email address']);
+  assert.ok(hits.every((h) => h.path === 'commit bbbb2222bbbb message'));
+  assert.deepEqual(commitMessages('0000000000000000000000000000000000000000..abc', git), []);
+  assert.deepEqual(commitMessages(null, git), []);
 });

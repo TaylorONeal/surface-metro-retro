@@ -7,6 +7,10 @@ All notable changes to Surface Metro Retro are listed here. Dates use YYYY-MM-DD
 - Documentation for general users: compatibility, FAQ, troubleshooting, sources, support guidance, diagrams,
   release notes and clearer legal boundaries.
 - Release automation can build the stick zip, checksum it, and publish a GitHub release when a maintainer runs it.
+- The personal-data check also reads the messages of commits being pushed, refuses agent session links, and
+  refuses committed photos that carry a GPS position. CI fetches full history for it; a pre-push hook runs it
+  locally.
+- The people tile treats `days_since` and `cadence_days` as numbers only.
 
 ## 1.0.0 - 2026-12-21
 
