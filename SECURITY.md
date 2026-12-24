@@ -9,6 +9,9 @@ and device tokens must never be committed, here or in your fork.
   emails, API keys and tokens, private keys, phone numbers, street addresses, `#device=` tokens in URLs, filled-in
   `DEVICE_TOKEN=`/`WRITE_TOKEN=` lines, workers.dev subdomains, and files that should never be committed
   (`web/feed.js`, `feed.json`, `web/config.js`, `stick/reports/`, `stick/token.txt`, `.env`).
+- The same check reads the commit messages of the commits being pushed (CI passes the range; locally it is
+  `origin/main..HEAD`, and `npm run hooks` also adds a pre-push hook), and refuses agent session or chat links
+  there and in files. Committed photos (JPEG, PNG, HEIC) must carry no GPS position in their EXIF data.
 - Your own names, domains and relay subdomain go in a **denylist that is never committed**: a gitignored
   `.retro-denylist` file locally, and/or a `RETRO_DENYLIST` repository secret for CI. One term per line. Hits are
   reported as "(hidden)" so CI logs don't leak the term either.
