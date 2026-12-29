@@ -26,7 +26,7 @@ function Part($file, $what, $time) {
   Write-Host ''
   Write-Host ('########## ' + $n + ': ' + $what + ' ##########') -ForegroundColor Cyan
   if ($time) { Write-Host ('           Usually ' + $time + '. Text keeps appearing while it works.') -ForegroundColor Cyan }
-  Add-Content -Path $script:Log -Value ($n + ': ' + $what + ' (' + $file + ')')
+  Add-Content -Path $global:RetroLog -Value ($n + ': ' + $what + ' (' + $file + ')')
   $t = Get-Date
   & (Join-Path $here $file)
   Say ('Step ' + $script:Step + ' done in ' + (Mins $t) + ' min. ' + (Mins $script:Began) + ' min so far.')

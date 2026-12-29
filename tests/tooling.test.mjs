@@ -76,6 +76,10 @@ test('every stick script loads the shared helpers and START.cmd reaches every mo
   assert.match(all, /Restart /, 'set up everything counts down the restart');
   assert.match(run, /'STEP ' \+ \$script:Step \+ ' OF '/, 'steps are numbered');
   assert.match(read('stick/tools/common.ps1'), /function Countdown/);
+  // Steps run through run.ps1 get their own script scope, so the report path must be global or their lines are lost.
+  assert.match(read('stick/tools/common.ps1'), /function Say\(\$text\) \{ Write-Host \$text; Add-Content -Path \$global:RetroLog/);
+  for (const f of ['run', 'clean', 'privacy', 'investigate', 'board-setup', 'harden', 'installer-cleanup'])
+    assert.doesNotMatch(read(`stick/tools/${f}.ps1`), /Add-Content -Path \$script:Log|\+ \$script:Log\)/, f);
   assert.match(start, /20 to 40 seconds/, 'START says the permission box is slow to appear');
   for (const f of ['investigate', 'update', 'installer-cleanup', 'clean', 'privacy', 'board-setup', 'harden', 'feed', 'undo'])
     assert.match(read(`stick/tools/${f}.ps1`), /common\.ps1/, f);
