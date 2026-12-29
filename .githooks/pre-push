@@ -1,3 +1,11 @@
 #!/bin/sh
+# Git passes the pushed refs on stdin; keep them for the privacy check below.
+PUSHED_REFS=$(cat)
 # Blocks a push whose commit messages carry personal data or agent session links. Enable with: npm run hooks
-node scripts/check-public.mjs --messages
+node scripts/check-public.mjs --messages || exit 1
+# Private details and working notes in what this branch adds.
+if [ -n "$PUSHED_REFS" ]; then
+  printf '%s\n' "$PUSHED_REFS" | "$(dirname "$0")/check-private-info-pre-push" "$@"
+else
+  "$(dirname "$0")/check-private-info-pre-push" "$@" </dev/null
+fi
