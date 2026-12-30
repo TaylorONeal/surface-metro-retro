@@ -5,14 +5,17 @@ $ErrorActionPreference = 'SilentlyContinue'
 $Stick = Split-Path -Parent $PSScriptRoot
 $Reports = Join-Path $Stick 'reports'
 if (-not (Test-Path $Reports)) { New-Item -ItemType Directory -Path $Reports | Out-Null }
-if (-not $script:Log) { $script:Log = Join-Path $Reports ('log-' + (Get-Date -Format 'yyyy-MM-dd_HHmm') + '.txt') }
+# One log per run, shared by every step. A step run through run.ps1 has its own script scope, so the log path
+# lives in a global: before this, the steps' lines reached the screen but never the report.
+if ($script:Log) { $global:RetroLog = $script:Log }
+elseif (-not $global:RetroLog) { $global:RetroLog = Join-Path $Reports ('log-' + (Get-Date -Format 'yyyy-MM-dd_HHmm') + '.txt') }
 
 # "Clean everything" sets this so yes/no questions take their suggested answer without waiting.
 function AutoYes { $env:RETRO_ALL -eq '1' }
 
 function GB($bytes) { if (-not $bytes) { $bytes = 0 }; '{0,7:N2} GB' -f ($bytes / 1GB) }
 function MB($bytes) { if (-not $bytes) { $bytes = 0 }; '{0,8:N0} MB' -f ($bytes / 1MB) }
-function Say($text) { Write-Host $text; Add-Content -Path $script:Log -Value $text }
+function Say($text) { Write-Host $text; Add-Content -Path $global:RetroLog -Value $text }
 function Head($text) { Say ''; Say ('==== ' + $text + ' ===='); Write-Host '' }
 function FreeC { (Get-WmiObject Win32_LogicalDisk -Filter "DeviceID='C:'").FreeSpace }
 function SizeC { (Get-WmiObject Win32_LogicalDisk -Filter "DeviceID='C:'").Size }

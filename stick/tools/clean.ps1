@@ -98,5 +98,5 @@ if (Ask '  Run DISM component cleanup? Makes installed updates permanent. (20 to
 $end = FreeC
 Head 'RESULT'
 Say ('Free space: ' + (GB $start) + ' before, ' + (GB $end) + ' now. Freed ' + (GB ($end - $start)) + '.')
-Say ('Log saved: ' + $script:Log)
+Say ('Log saved: ' + $global:RetroLog)
 Write-Host 'Cleanup done. Some space only comes back after a restart.' -ForegroundColor Green

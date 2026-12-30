@@ -74,6 +74,6 @@ Head 'COMPONENT STORE (WinSxS) - takes a few minutes'
 Dism /Online /Cleanup-Image /AnalyzeComponentStore 2>&1 | Select-String 'Size|Reclaimable|Recommended|Date' | ForEach-Object { Say ('  ' + $_.Line.Trim()) }
 
 Say ''
-Say ('Report saved: ' + $script:Log)
+Say ('Report saved: ' + $global:RetroLog)
 Write-Host ''
 Write-Host 'Done. The report is on the stick. Hand it to your agent if you want a second opinion on what to delete.' -ForegroundColor Green

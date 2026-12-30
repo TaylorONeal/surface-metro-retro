@@ -118,6 +118,12 @@ other tile you don't use. On Start, swipe down on a tile (or right-click it) to 
 same way, then tap **Unpin from Start** once. Keep Internet Explorer and PC settings. The board itself doesn't need a Start tile: it opens full
 screen at sign-in.
 
+**Pinned the board's page to Start and got a plain icon?** A pinned site only turns live when the page carries
+IE 11's tile notification tags and a server answers with tile XML. Even then Windows shows its own text and image
+templates, polled every 30 minutes at most, never the page itself. This kit doesn't set up live tiles. The
+dashboard is the full-screen board that START.cmd option 2 sets up: it opens by itself at sign-in and comes back
+within 5 minutes if it's closed.
+
 ### A checklist for a clean wall
 
 - [ ] Windows Update run until it finds nothing, twice in a row, then a restart.

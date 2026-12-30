@@ -155,5 +155,5 @@ Say '  only you unpin tiles: on Start, swipe down on each tile (or right-click) 
 Head 'Done'
 $end = FreeC
 Say ('Free space: ' + (GB $start) + ' before, ' + (GB $end) + ' now (' + (GB ($end - $start)) + ' freed, more after restart).')
-Say ('Report saved on the stick: ' + $script:Log)
+Say ('Report saved on the stick: ' + $global:RetroLog)
 Say 'Privacy pass done. Restart to get the page file space back.'
